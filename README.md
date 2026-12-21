@@ -1,6 +1,6 @@
 # Portfolio — Minimal · Mint
 
-The portfolio of Nagham Alhamad, UI/UX designer, in a minimal mint-green style.
+The portfolio of Nagham Alhamad, UI/UX designer, in a soft, editorial style: ivory, sage, champagne and lavender satin.
 It is plain HTML, CSS and JavaScript, with no build step.
 
 - **Home**: your name, your title, a short intro and an index of the other pages.
@@ -11,9 +11,9 @@ It is plain HTML, CSS and JavaScript, with no build step.
 ## Make it yours
 
 All the text lives in `js/data.js`: your name, title, email, links, projects and CV.
-Each project gets a generated mint cover. To use a real image instead, put it in an `images/` folder and add `image: "images/file.jpg"` to that project.
+Each project gets a generated satin cover (set `fabric` to sage, mint, champagne, lavender or blush). To use a real image instead, put it in an `images/` folder and add `image: "images/file.jpg"` to that project.
 
-Colours are set as variables at the top of `css/style.css` (`--mint`, `--mint-2`, `--mint-3`, `--ink`).
+Colours are set as variables at the top of `css/style.css` (`--sage`, `--sage-deep`, `--gold`, `--champagne`, `--lavender`, `--ink`).
 
 ## Run
 

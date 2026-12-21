@@ -12,27 +12,34 @@
   $("#year").textContent = new Date().getFullYear();
   $("#status").textContent = D.status || "";
 
-  /* ---------- generated minimal covers ---------- */
-  const C = { wash: "#e6f7ee", mint: "#a8ecc9", mid: "#6fd8a6", deep: "#2fae78", ink: "#0f2a20", white: "#ffffff" };
-  const covers = {
-    circle: () => `<rect width="400" height="300" fill="${C.wash}"/><circle cx="200" cy="150" r="92" fill="${C.mint}"/><circle cx="240" cy="150" r="92" fill="${C.deep}" style="mix-blend-mode:multiply" opacity=".55"/><circle cx="200" cy="150" r="5" fill="${C.ink}"/>`,
-    arch: () => `<rect width="400" height="300" fill="${C.mint}"/><path d="M130 300V170a70 70 0 0 1 140 0v130z" fill="${C.wash}"/><path d="M165 300V185a35 35 0 0 1 70 0v115z" fill="${C.deep}"/><circle cx="300" cy="70" r="18" fill="${C.white}"/>`,
-    grid: () => { let s = `<rect width="400" height="300" fill="${C.white}"/>`; const fills = [C.wash, C.mint, C.mid, C.deep];
-      for (let y = 0; y < 4; y++) for (let x = 0; x < 6; x++) { const k = (x * 7 + y * 3) % 5; if (k < 4) s += `<rect x="${50 + x * 52}" y="${45 + y * 54}" width="40" height="40" rx="${k % 2 ? 20 : 6}" fill="${fills[k]}"/>`; }
-      return s; },
-    wave: () => { let s = `<rect width="400" height="300" fill="${C.wash}"/>`;
-      [C.mint, C.mid, C.deep, C.ink].forEach((f, i) => { const y = 120 + i * 40; s += `<path d="M0 ${y} C 70 ${y - 40}, 130 ${y + 40}, 200 ${y} S 330 ${y - 40}, 400 ${y} V300 H0z" fill="${f}" opacity="${i === 3 ? .9 : 1}"/>`; });
-      return s; },
-    stack: () => `<rect width="400" height="300" fill="${C.mint}"/><g transform="rotate(-8 200 150)"><rect x="120" y="70" width="150" height="190" rx="6" fill="${C.white}"/><rect x="138" y="96" width="80" height="8" rx="4" fill="${C.deep}"/><rect x="138" y="114" width="110" height="4" rx="2" fill="${C.mid}"/><rect x="138" y="124" width="96" height="4" rx="2" fill="${C.mid}"/></g><rect x="150" y="50" width="150" height="190" rx="6" fill="${C.deep}"/><rect x="172" y="80" width="70" height="10" rx="5" fill="${C.white}"/><rect x="172" y="100" width="106" height="5" rx="2.5" fill="${C.mint}"/><rect x="172" y="112" width="92" height="5" rx="2.5" fill="${C.mint}"/><circle cx="225" cy="185" r="28" fill="${C.mint}"/>`,
-    phone: () => `<rect width="400" height="300" fill="${C.mint}"/><circle cx="300" cy="80" r="46" fill="${C.wash}"/><rect x="148" y="40" width="112" height="230" rx="22" fill="${C.ink}"/><rect x="155" y="47" width="98" height="216" rx="16" fill="${C.white}"/><rect x="167" y="66" width="74" height="44" rx="10" fill="${C.deep}"/><rect x="167" y="120" width="50" height="6" rx="3" fill="${C.mid}"/>${[0, 1, 2].map((i) => `<circle cx="174" cy="${146 + i * 26}" r="7" fill="${C.wash}"/><rect x="188" y="${142 + i * 26}" width="${48 - i * 8}" height="8" rx="4" fill="${C.mint}"/>`).join("")}<rect x="167" y="228" width="74" height="22" rx="11" fill="${C.mid}"/>`,
-    chart: () => { let s = `<rect width="400" height="300" fill="${C.white}"/><rect x="40" y="40" width="320" height="220" rx="14" fill="${C.wash}"/>`;
-      [70, 120, 95, 160, 135, 190].forEach((h, i) => { s += `<rect x="${78 + i * 44}" y="${232 - h}" width="26" height="${h}" rx="6" fill="${i === 5 ? C.deep : i % 2 ? C.mid : C.mint}"/>`; });
-      return s + `<path d="M91 150 L135 118 L179 132 L223 86 L267 100 L311 60" fill="none" stroke="${C.ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="311" cy="60" r="6" fill="${C.ink}"/>`; },
-    split: () => `<rect width="400" height="300" fill="${C.white}"/><rect x="200" width="200" height="300" fill="${C.deep}"/>${[0, 1, 2].map((i) => `<rect x="${92 + i * 80}" y="95" width="56" height="110" rx="4" fill="${[C.mint, C.wash, C.mid][i]}" stroke="${C.ink}" stroke-opacity=".08"/>`).join("")}`,
+  /* ---------- satin covers ---------- */
+  const FABRIC = {
+    sage:      ["#a9bf9b", "#eef4e6", "#5d7552"],
+    mint:      ["#b4d9c2", "#f0f9f3", "#5b927a"],
+    champagne: ["#d5c09c", "#fbf1dd", "#8b7150"],
+    lavender:  ["#b9a5d8", "#f1eafb", "#6c5a92"],
+    blush:     ["#e4b7a7", "#fbeae3", "#9a6152"],
   };
-  const cover = (p) => p.image
+  let uid = 0;
+  const rng = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  function satin(p, i) {
+    const [base, light, dark] = FABRIC[p.fabric] || FABRIC.sage;
+    const r = rng(97 + i * 131), id = `f${uid++}`;
+    let folds = "";
+    for (let k = 0; k < 7; k++) {
+      const y = -40 + k * 58 + r() * 30, a = 40 + r() * 90, w = 26 + r() * 34, tilt = (r() - .5) * 120;
+      const d = `M-80 ${y} C 60 ${y - a}, 160 ${y + a + tilt}, 260 ${y + tilt * .4} S 420 ${y - a * .6}, 500 ${y + 10}
+                 L500 ${y + 10 + w} C 400 ${y + w - a * .4}, 330 ${y + w + a * .5}, 250 ${y + w + tilt * .4} S 40 ${y + w - a}, -80 ${y + w} Z`;
+      folds += `<path d="${d}" fill="${k % 2 ? dark : light}" opacity="${k % 2 ? .55 : .9}"/>`;
+    }
+    return `<defs><filter id="${id}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>
+      <radialGradient id="${id}v" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="${dark}" stop-opacity=".35"/></radialGradient></defs>
+      <rect width="400" height="300" fill="${base}"/><g filter="url(#${id})">${folds}</g><rect width="400" height="300" fill="url(#${id}v)"/>`;
+  }
+  const cover = (p, i) => p.image
     ? `<img src="${esc(p.image)}" alt="" loading="lazy">`
-    : `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(covers[p.shape] || covers.circle)()}</svg>`;
+    : `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${satin(p, i)}</svg>
+       <span class="no">N° ${String(i + 1).padStart(2, "0")}</span>`;
 
   /* ---------- projects ---------- */
   const grid = $("#grid");
@@ -40,10 +47,10 @@
     const li = el("li", "card");
     li.dataset.cat = p.category;
     li.innerHTML = `<button type="button" aria-label="Open ${esc(p.title)}">
-      <div class="cover">${cover(p)}<span class="view">View project</span></div>
+      <div class="cover">${cover(p, i)}<span class="view">View project</span></div>
       <div class="meta"><h4>${esc(p.title)}</h4><span class="cat">${esc(p.category)} · ${p.year}</span></div>
     </button>`;
-    li.querySelector("button").addEventListener("click", () => openProject(p));
+    li.querySelector("button").addEventListener("click", () => openProject(p, i));
     grid.append(li);
   });
 
@@ -62,8 +69,8 @@
   });
 
   const modal = $("#modal");
-  function openProject(p) {
-    $("#mCover").innerHTML = cover(p);
+  function openProject(p, i) {
+    $("#mCover").innerHTML = cover(p, i);
     $("#mMeta").textContent = `${p.category} · ${p.year}`;
     $("#mTitle").textContent = p.title;
     $("#mDesc").textContent = p.desc;

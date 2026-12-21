@@ -13,18 +13,18 @@ window.SITE = {
     ["Behance", "https://www.behance.net/naghamemad1"],
   ],
 
-  /* `shape` picks the generated cover: "circle", "arch", "grid", "wave", "stack", "split", "phone" or "chart".
+  /* `fabric` picks the satin cover colour: "sage", "mint", "champagne", "lavender" or "blush".
      Add `image: "images/your-file.jpg"` to use a real screenshot instead. */
   projects: [
-    { title: "PetPort", category: "Freelance", year: "2024 — 2026", shape: "circle",
+    { title: "PetPort", category: "Freelance", year: "2024 — 2026", fabric: "sage",
       client: "Freelance", role: "Full UX process, solo",
       desc: "A pet management mobile app. I led the whole UX process on my own: research, personas, pain points, problem statement, ideation, user flows, wireframes, UI design and an interactive prototype.",
       tools: ["Figma", "User research", "Prototyping"] },
-    { title: "Circuit", category: "Freelance", year: "2024 — 2026", shape: "wave",
+    { title: "Circuit", category: "Freelance", year: "2024 — 2026", fabric: "champagne",
       client: "Freelance, Jordan", role: "Product scope & design system",
       desc: "An EV charging app for the Jordanian market. I defined the v1 product scope, created its design system, and researched charging infrastructure to shape the product's features.",
       tools: ["Figma", "Design system", "Research"] },
-    { title: "Banking App", category: "Freelance", year: "2024 — 2026", shape: "phone",
+    { title: "Banking App", category: "Freelance", year: "2024 — 2026", fabric: "lavender",
       client: "Concept", role: "UI & React prototype",
       desc: "A mobile banking concept with a home dashboard, transactions and a transfer flow, built as an interactive React prototype.",
       tools: ["Figma", "React"] },
