@@ -1,32 +1,20 @@
-# The Illuminated Codex ✦ portfolio
+# Portfolio — Minimal · Mint
 
-A portfolio for a graphic & visual designer, bound as a medieval illuminated manuscript.
-Long before the word "designer" existed, scribes and illuminators ruled the grid, chose the
-letterforms, ground the pigments and laid the gold. This site is built in their manner.
+A minimal, mint-green portfolio for a graphic and visual designer.
+It is plain HTML, CSS and JavaScript, with no build step.
 
-| Page | What happens there |
-| --- | --- |
-| **Incipit** (home) | Says up front that this is a portfolio. Your initial is painted as a gilded miniature, and the gold catches the light wherever the cursor moves. A quill writes your name in blackletter, and the title is *rubricated* in red, as scribes did. Below is a table of contents with folio numbers. In the margins, an ivy border grows down the page, a snail (a favourite creature in the margins of c. 1300) turns its eyes toward the cursor and hides when you get close, and a bird sings in square-note neumes when clicked. |
-| **Opera** (projects) | Each project is an illuminated miniature: a diapered ground, a gold frame and its initial in gold leaf. Opening one turns it into a book spread with the story, your role, tools and the project's colours named as historical pigments. You can filter by chapter. |
-| **Vita** (CV) | A rolled scroll (*rotulus*) that unrolls, with each role marked by a wax seal and the years set in Roman numerals (hover to see the modern year). Skills are shown as pigment pots: lapis lazuli, vermilion, verdigris and so on. One button prints a plain-paper copy. |
-| **Epistola** (contact) | Visitors write a letter on ruled vellum. Pressing **Seal** folds it, stamps it with wax and sends it off to their mail app. |
-
-Extra touches:
-- The running head gives **today's date in the Roman calendar** (Kalends, Nones and Ides).
-- Silk ribbon bookmarks turn the pages with a page-turn animation.
-- **Light the candle** (bottom left) to read by candlelight. The room goes dark, the light follows your cursor, and a *palimpsest* appears: older text scraped from the vellum, showing through beneath.
-- Respects `prefers-reduced-motion`, works with a keyboard, and adapts to phones and tablets.
+- **Home**: your name, your title, a short intro and an index of the other pages.
+- **Projects**: a filterable grid. Click a project to open its details.
+- **CV**: experience, education, skills, tools, languages and awards. "Download PDF" prints a clean CV.
+- **Contact**: the email address copies with one click, plus social links and a form that opens the visitor's email app.
 
 ## Make it yours
 
-Everything personal lives in **`js/data.js`**: name, title, email, social links, projects (three colours each: gold, pattern, ground), CV entries, skills with their pigments, tools, languages and awards.
+All the text lives in `js/data.js`: your name, title, email, links, projects and CV.
+Each project gets a generated mint cover. To use a real image instead, put it in an `images/` folder and add `image: "images/file.jpg"` to that project.
 
-## Run it
+Colours are set as variables at the top of `css/style.css` (`--mint`, `--mint-2`, `--mint-3`, `--ink`).
 
-No build step is needed. Open `index.html`, or serve the folder:
+## Run
 
-```bash
-npx serve .
-```
-
-To publish it, enable **GitHub Pages** for the repository (Settings → Pages → deploy from branch).
+Open `index.html` in a browser, or serve the folder with any static host (GitHub Pages works).

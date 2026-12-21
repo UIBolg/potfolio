@@ -1,231 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Illuminated Codex — Portfolio</title>
-  <meta name="claude:search" content="A designer's portfolio bound as a medieval illuminated manuscript. Gold-leaf initials catch the light of your cursor, a quill writes the designer's name, silk ribbons turn the pages, projects are illuminated miniatures, the CV is a rolled scroll with wax seals, and letters are sealed with wax. Read by candlelight to find a palimpsest of earlier drafts." />
-  <meta name="description" content="The portfolio of a graphic & visual designer, bound as an illuminated manuscript." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <meta name="description" content="Portfolio of a graphic and visual designer: selected projects, CV and contact.">
+  <meta name="claude:search" content="Minimal mint-green portfolio for a graphic and visual designer, with a home page, projects, CV and contact form.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <div class="desk">
-    <article class="codex" id="codex">
-      <svg class="ivy" id="ivy" aria-hidden="true"></svg>
+  <header class="top">
+    <a class="mark" href="#home" aria-label="Home"><span class="dot"></span><span data-bind="name"></span></a>
+    <nav aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-      <!-- Silk ribbon bookmarks -->
-      <nav class="ribbons" aria-label="Main">
-        <a href="#home" data-route="home" class="ribbon r-gold"><b>Incipit</b><small>Home</small></a>
-        <a href="#projects" data-route="projects" class="ribbon r-rubric"><b>Opera</b><small>Projects</small></a>
-        <a href="#cv" data-route="cv" class="ribbon r-lapis"><b>Vita</b><small>CV</small></a>
-        <a href="#contact" data-route="contact" class="ribbon r-verd"><b>Epistola</b><small>Contact</small></a>
-      </nav>
+  <main id="main">
+    <!-- HOME -->
+    <section class="page" id="home" data-page>
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span><span id="status"></span></p>
+      <h1 class="hero">
+        <span class="line"><span data-bind="first"></span></span>
+        <span class="line"><em data-bind="last"></em></span>
+      </h1>
+      <div class="hero-foot">
+        <p class="role" data-bind="title"></p>
+        <p class="intro" data-bind="intro"></p>
+      </div>
+      <ol class="index">
+        <li><a href="#projects"><span class="n">01</span><span class="t">Projects</span><span class="d">Selected work</span><span class="arrow">→</span></a></li>
+        <li><a href="#cv"><span class="n">02</span><span class="t">CV</span><span class="d">Experience &amp; skills</span><span class="arrow">→</span></a></li>
+        <li><a href="#contact"><span class="n">03</span><span class="t">Contact</span><span class="d">Let’s talk</span><span class="arrow">→</span></a></li>
+      </ol>
+    </section>
 
-      <header class="folio-head">
-        <span id="roman-date" title="Today's date in the Roman calendar"></span>
-        <span class="running">Liber operum · <span data-bind="name">Your Name</span></span>
-        <span id="foliation">fol. j r</span>
-      </header>
+    <!-- PROJECTS -->
+    <section class="page" id="projects" data-page hidden>
+      <div class="head">
+        <h2>Selected <em>projects</em></h2>
+        <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+      </div>
+      <ul class="grid" id="grid"></ul>
+    </section>
 
-      <main id="main">
-        <!-- ================= HOME ================= -->
-        <section class="page" data-page="home" aria-labelledby="name-h">
-          <div class="home-grid">
-            <figure class="initial-wrap" id="home-initial" aria-hidden="true"></figure>
+    <!-- CV -->
+    <section class="page" id="cv" data-page hidden>
+      <div class="head">
+        <h2>Curriculum <em>vitae</em></h2>
+        <button class="btn ghost" id="print" type="button">Download PDF</button>
+      </div>
+      <div class="cv">
+        <div class="cv-main">
+          <h3>Experience</h3>
+          <ul class="timeline" id="experience"></ul>
+          <h3>Education</h3>
+          <ul class="timeline" id="education"></ul>
+        </div>
+        <aside class="cv-side">
+          <h3>Skills</h3><ul class="chips" id="skills"></ul>
+          <h3>Tools</h3><ul class="chips soft" id="tools"></ul>
+          <h3>Languages</h3><ul class="plain" id="languages"></ul>
+          <h3>Recognition</h3><ul class="plain" id="awards"></ul>
+        </aside>
+      </div>
+    </section>
 
-            <div class="incipit">
-              <p class="rubric">Incipit liber operum</p>
-              <h1 id="name-h" class="name">
-                <span class="sr" data-bind="name">Your Name</span>
-                <svg class="quill-name" id="quill-name" aria-hidden="true"><text class="name-text" x="0" y="0"></text></svg>
-              </h1>
-              <p class="title-rubric" data-bind="title">Graphic &amp; Visual Designer</p>
-              <p class="lede versal">
-                This is a portfolio, bound as an illuminated manuscript. Long before the word
-                &ldquo;designer&rdquo; existed, scribes and illuminators ruled the grid, chose the letterforms,
-                ground the pigments and laid the gold. Here you'll find the same craft in modern work.
-                Pull a silk ribbon to turn to the projects, the CV, or to write me a letter.
-              </p>
+    <!-- CONTACT -->
+    <section class="page" id="contact" data-page hidden>
+      <div class="head"><h2>Say <em>hello</em></h2></div>
+      <div class="contact">
+        <div>
+          <p class="lead">Have a project, a question or an idea? I usually reply within two days.</p>
+          <button class="email" id="copy" type="button"><span data-bind="email"></span><span class="copy-hint" id="copyHint">Copy</span></button>
+          <ul class="socials" id="socials"></ul>
+        </div>
+        <form id="form" class="form" novalidate>
+          <label><span>Name</span><input name="name" required autocomplete="name"></label>
+          <label><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+          <label><span>Message</span><textarea name="message" rows="5" required></textarea></label>
+          <button class="btn" type="submit">Send message <span aria-hidden="true">→</span></button>
+          <p class="form-note" id="formNote" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
 
-              <ol class="tabula" aria-label="Table of contents">
-                <li><a href="#projects" data-route="projects"><span><b>I.</b> Liber Operum <em>the projects</em></span><i></i><span>fol. ij</span></a></li>
-                <li><a href="#cv" data-route="cv"><span><b>II.</b> Vita <em>curriculum vitae</em></span><i></i><span>fol. iij</span></a></li>
-                <li><a href="#contact" data-route="contact"><span><b>III.</b> Epistola <em>contact</em></span><i></i><span>fol. iiij</span></a></li>
-              </ol>
+  <footer class="foot">
+    <span>© <span id="year"></span> <span data-bind="name"></span></span>
+    <span data-bind="location"></span>
+  </footer>
 
-              <p class="hint"><span class="manicule" aria-hidden="true">☞</span> Move your cursor over the gold and watch it catch the light. Then light the candle and read by candlelight: an older text may surface from beneath the vellum.</p>
-            </div>
-          </div>
-
-          <!-- Marginalia -->
-          <button class="bird" id="bird" aria-label="A margin bird. Click to make it sing">
-            <svg viewBox="0 0 120 110" aria-hidden="true">
-              <path class="branch" d="M0 96 C 30 92, 70 100, 120 90"/>
-              <g class="bird-body">
-                <path d="M30 70 C 30 45, 60 35, 80 48 L 100 40 L 92 56 C 96 74, 70 90, 48 86 L 30 98 L 36 82 Z" fill="#26619c" stroke="#2b1d14" stroke-width="1.6"/>
-                <path d="M45 62 C 55 52, 72 54, 80 66 C 68 64, 56 70, 45 62 Z" fill="#c8381f" stroke="#2b1d14" stroke-width="1.2"/>
-                <g class="bird-head">
-                  <circle cx="82" cy="46" r="11" fill="#26619c" stroke="#2b1d14" stroke-width="1.6"/>
-                  <path d="M92 44 L 104 46 L 92 50 Z" fill="#c9a13b" stroke="#2b1d14" stroke-width="1.2"/>
-                  <circle class="bird-eye" cx="85" cy="44" r="2.2" fill="#2b1d14"/>
-                </g>
-                <path d="M50 86 L 48 96 M 58 86 L 60 96" stroke="#2b1d14" stroke-width="1.6"/>
-              </g>
-            </svg>
-          </button>
-
-          <div class="snail-track" aria-hidden="true">
-            <svg class="snail" id="snail" viewBox="0 0 170 100">
-              <path d="M8 88 C 30 86, 60 90, 150 88 C 158 87, 164 80, 156 74 C 150 70, 128 74, 120 70 L 34 74 C 20 76, 10 82, 8 88 Z" fill="#d9b98a" stroke="#2b1d14" stroke-width="1.6"/>
-              <g class="stalk s1"><line x1="146" y1="74" x2="156" y2="40" stroke="#2b1d14" stroke-width="2"/><circle cx="156" cy="40" r="4" fill="#2b1d14"/></g>
-              <g class="stalk s2"><line x1="140" y1="74" x2="140" y2="44" stroke="#2b1d14" stroke-width="2"/><circle cx="140" cy="44" r="4" fill="#2b1d14"/></g>
-              <circle cx="78" cy="48" r="38" fill="#c9a13b" stroke="#2b1d14" stroke-width="1.8"/>
-              <path class="shell-spiral" d="M78 48 m0 0 a4 4 0 0 1 6 2 a9 9 0 0 1 -10 9 a15 15 0 0 1 -14 -16 a22 22 0 0 1 22 -22 a30 30 0 0 1 30 30" fill="none" stroke="#7a1f16" stroke-width="3" stroke-linecap="round"/>
-            </svg>
-            <span class="snail-gloss">the knight's old enemy, after the margins of c. 1300</span>
-          </div>
-        </section>
-
-        <!-- ================= PROJECTS ================= -->
-        <section class="page" data-page="projects" aria-labelledby="projects-h" hidden>
-          <div class="page-head">
-            <p class="rubric">Capitulum primum</p>
-            <h2 id="projects-h">Liber Operum <small>The Book of Works</small></h2>
-            <p class="lede versal">Each project is painted here as a miniature, with its own ground, pattern and gold. Choose a chapter, then open a miniature to read its full entry.</p>
-          </div>
-          <div class="chapters" role="toolbar" aria-label="Filter projects">
-            <button class="chap is-on" data-filter="all">¶ All works</button>
-            <button class="chap" data-filter="Branding">¶ Branding</button>
-            <button class="chap" data-filter="Editorial">¶ Editorial</button>
-            <button class="chap" data-filter="Illustration">¶ Illustration</button>
-            <button class="chap" data-filter="Typography">¶ Typography</button>
-            <button class="chap" data-filter="Motion">¶ Motion</button>
-            <button class="chap" data-filter="Packaging">¶ Packaging</button>
-          </div>
-          <ul class="folios" id="folios"></ul>
-        </section>
-
-        <!-- ================= CV ================= -->
-        <section class="page" data-page="cv" aria-labelledby="cv-h" hidden>
-          <div class="page-head">
-            <p class="rubric">Capitulum secundum</p>
-            <h2 id="cv-h">Vita <small>The Chronicle of a Designer</small></h2>
-            <p class="lede versal">The years are set in Roman numerals, the way a scribe would write them; hover over a date to see it in modern numbers. The skills are listed as the pigments of an illuminator's palette.</p>
-            <button class="btn" id="print-cv">Print a plain copy</button>
-          </div>
-
-          <div class="cv-grid">
-            <div class="rotulus">
-              <div class="rod" aria-hidden="true"></div>
-              <ol class="scroll-body" id="chronicle"></ol>
-              <div class="rod" aria-hidden="true"></div>
-            </div>
-
-            <aside class="cv-side">
-              <div class="cv-block">
-                <h3>Pigmenta <small>skills</small></h3>
-                <ul class="pigments" id="skills"></ul>
-              </div>
-              <div class="cv-block">
-                <h3>Instrumenta <small>tools</small></h3>
-                <p class="inline-list" id="tools"></p>
-              </div>
-              <div class="cv-block">
-                <h3>Linguae <small>languages</small></h3>
-                <ul class="plain" id="languages"></ul>
-              </div>
-              <div class="cv-block">
-                <h3>Honores <small>awards</small></h3>
-                <ul class="plain" id="awards"></ul>
-              </div>
-            </aside>
-          </div>
-        </section>
-
-        <!-- ================= CONTACT ================= -->
-        <section class="page" data-page="contact" aria-labelledby="contact-h" hidden>
-          <div class="page-head">
-            <p class="rubric">Capitulum tertium</p>
-            <h2 id="contact-h">Epistola <small>Write a Letter</small></h2>
-            <p class="lede versal">Write your letter on the leaf below and seal it with wax. It will be folded, sealed and handed to your mail app, ready to send.</p>
-          </div>
-
-          <div class="post">
-            <div class="letter-stage">
-              <form class="letter" id="letter" novalidate>
-                <p class="salut">To the scribe of this book, greetings.</p>
-                <label>
-                  <span>I write to you about</span>
-                  <textarea id="f-msg" name="msg" rows="6" required placeholder="a brand, a book, a poster, a commission…"></textarea>
-                </label>
-                <div class="sign">
-                  <label><span>Signed,</span><input id="f-from" name="from" autocomplete="name" required placeholder="your name" /></label>
-                  <label><span>who may be answered at</span><input id="f-reply" name="reply" type="email" autocomplete="email" required placeholder="you@somewhere.com" /></label>
-                </div>
-                <p class="dated" id="letter-date"></p>
-                <p class="letter-error" role="alert"></p>
-                <button type="submit" class="seal-btn"><span class="wax" data-bind="initials">YN</span><span>Seal the letter</span></button>
-              </form>
-              <div class="wax-stamp" aria-hidden="true"><span data-bind="initials">YN</span></div>
-              <div class="sent-note" role="status" aria-live="polite"></div>
-            </div>
-
-            <aside class="post-side">
-              <h3>Other roads</h3>
-              <ul class="roads" id="roads">
-                <li><a data-bind-href="mailto" href="#"><span>Email</span><b data-bind="email">hello@yourname.studio</b></a></li>
-              </ul>
-              <p class="aside-note"><span class="manicule">☞</span> Letters are usually answered within two days, which was a fast messenger in the year MCCC.</p>
-            </aside>
-          </div>
-        </section>
-      </main>
-
-      <footer class="colophon">
-        <p><span class="rubric-inline">Explicit.</span> Here ends the book of works of <span data-bind="name">Your Name</span>, written and illuminated in the year <span id="year-roman"></span>.</p>
-      </footer>
-    </article>
-  </div>
-
-  <!-- Palimpsest: older, scraped-away text that surfaces only by candlelight -->
-  <div class="palimpsest" aria-hidden="true">
-    <p class="pa p1">Here lay the first draft of everything you now see. The vellum was scraped and written over, but ink remembers.</p>
-    <p class="pa p2">nulla dies sine linea · no day without a line</p>
-    <p class="pa p3">rough sketch: a moth, a moon, a café that opens only at night. Make it glow.</p>
-    <p class="pa p4">the margin is a door</p>
-    <svg class="pa p5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80"/><path d="M100 20 V180 M20 100 H180 M43 43 L157 157 M157 43 L43 157"/><circle cx="100" cy="100" r="30"/></svg>
-  </div>
-  <div class="night-veil" aria-hidden="true"></div>
-
-  <button class="candle" id="candle" aria-pressed="false" aria-label="Read by candlelight">
-    <svg viewBox="0 0 60 120" aria-hidden="true">
-      <g class="flame"><path d="M30 8 C 38 22, 40 32, 30 42 C 20 32, 22 22, 30 8 Z" fill="#ffcf6a"/><path d="M30 20 C 34 28, 34 34, 30 39 C 26 34, 26 28, 30 20 Z" fill="#fff6d8"/></g>
-      <line x1="30" y1="42" x2="30" y2="50" stroke="#2b1d14" stroke-width="2"/>
-      <path d="M18 50 H42 V104 H18 Z" fill="#efe3c4" stroke="#2b1d14" stroke-width="1.5"/>
-      <path d="M22 50 C 22 58, 26 60, 26 66" stroke="#d9c79c" stroke-width="3" fill="none"/>
-      <ellipse cx="30" cy="106" rx="26" ry="7" fill="#9a7a3a" stroke="#2b1d14" stroke-width="1.5"/>
-    </svg>
-    <span class="candle-label">Read by candlelight</span>
-  </button>
-
-  <div class="leaf" aria-hidden="true"></div>
-
-  <!-- Project: an opened spread -->
-  <dialog class="spread" id="spread" aria-labelledby="s-title">
-    <button class="close" data-close aria-label="Close the book">✕</button>
-    <div class="leaf-l"><figure id="s-mini"></figure><figcaption id="s-fig"></figcaption></div>
-    <div class="leaf-r">
-      <p class="rubric" id="s-meta"></p>
-      <h3 id="s-title"></h3>
-      <p class="versal" id="s-desc"></p>
-      <dl class="facts" id="s-facts"></dl>
-      <p class="rubric small">Pigments</p>
-      <ul class="swatches" id="s-swatches"></ul>
+  <dialog id="modal" aria-labelledby="mTitle">
+    <button class="close" type="button" aria-label="Close">×</button>
+    <div class="m-cover" id="mCover"></div>
+    <div class="m-body">
+      <p class="m-meta" id="mMeta"></p>
+      <h3 id="mTitle"></h3>
+      <p id="mDesc"></p>
+      <dl class="m-facts" id="mFacts"></dl>
     </div>
   </dialog>
 
