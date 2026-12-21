@@ -22,6 +22,15 @@
   };
   let uid = 0;
   const rng = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  /* a floating phone with a skeleton UI, tinted to the fabric */
+  function phone(dark, light) {
+    const rows = [0, 1, 2].map((k) => `<circle cx="172" cy="${162 + k * 24}" r="7" fill="${light}"/><rect x="186" y="${157 + k * 24}" width="${52 - k * 10}" height="5" rx="2.5" fill="${dark}" opacity=".55"/><rect x="186" y="${165 + k * 24}" width="${30 + k * 6}" height="4" rx="2" fill="${dark}" opacity=".25"/>`).join("");
+    return `<g transform="rotate(-6 200 150)"><rect x="146" y="36" width="108" height="228" rx="20" fill="#000" opacity=".12" transform="translate(6 10)"/>
+      <rect x="146" y="36" width="108" height="228" rx="20" fill="#fffdf8"/><rect x="186" y="44" width="28" height="6" rx="3" fill="${dark}" opacity=".18"/>
+      <rect x="158" y="62" width="50" height="6" rx="3" fill="${dark}" opacity=".7"/><rect x="158" y="74" width="34" height="4" rx="2" fill="${dark}" opacity=".3"/>
+      <rect x="158" y="90" width="84" height="50" rx="10" fill="${dark}" opacity=".85"/><circle cx="226" cy="104" r="8" fill="${light}" opacity=".5"/><rect x="166" y="124" width="40" height="5" rx="2.5" fill="${light}" opacity=".8"/>
+      ${rows}<rect x="158" y="234" width="84" height="18" rx="9" fill="${dark}" opacity=".9"/></g>`;
+  }
   function satin(p, i) {
     const [base, light, dark] = FABRIC[p.fabric] || FABRIC.sage;
     const r = rng(97 + i * 131), id = `f${uid++}`;
@@ -34,23 +43,30 @@
     }
     return `<defs><filter id="${id}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>
       <radialGradient id="${id}v" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="${dark}" stop-opacity=".35"/></radialGradient></defs>
-      <rect width="400" height="300" fill="${base}"/><g filter="url(#${id})">${folds}</g><rect width="400" height="300" fill="url(#${id}v)"/>`;
+      <rect width="400" height="300" fill="${base}"/><g filter="url(#${id})">${folds}</g><rect width="400" height="300" fill="url(#${id}v)"/>${phone(dark, light)}`;
   }
   const cover = (p, i) => p.image
     ? `<img src="${esc(p.image)}" alt="" loading="lazy">`
-    : `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${satin(p, i)}</svg>
-       <span class="no">N° ${String(i + 1).padStart(2, "0")}</span>`;
+    : `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${satin(p, i)}</svg>`;
 
   /* ---------- projects ---------- */
   const grid = $("#grid");
   D.projects.forEach((p, i) => {
     const li = el("li", "card");
     li.dataset.cat = p.category;
-    li.innerHTML = `<button type="button" aria-label="Open ${esc(p.title)}">
-      <div class="cover">${cover(p, i)}<span class="view">View project</span></div>
-      <div class="meta"><h4>${esc(p.title)}</h4><span class="cat">${esc(p.category)} · ${p.year}</span></div>
-    </button>`;
-    li.querySelector("button").addEventListener("click", () => openProject(p, i));
+    const no = String(i + 1).padStart(2, "0");
+    li.innerHTML = `<button type="button" class="cover-btn" aria-label="Open ${esc(p.title)}" tabindex="-1">
+        <div class="cover">${cover(p, i)}</div>
+      </button>
+      <div class="info">
+        <div class="info-top"><span class="no">${no}</span><span class="tag">${esc(p.category)}</span><span class="year">${esc(p.year)}</span></div>
+        <h4>${esc(p.title)}</h4>
+        <p class="desc">${esc(p.desc)}</p>
+        <dl class="facts"><div><dt>Role</dt><dd>${esc(p.role || "—")}</dd></div><div><dt>Client</dt><dd>${esc(p.client || "—")}</dd></div></dl>
+        <ul class="tools">${(p.tools || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+        <button type="button" class="btn ghost open">View project <span aria-hidden="true">→</span></button>
+      </div>`;
+    li.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => openProject(p, i)));
     grid.append(li);
   });
 
