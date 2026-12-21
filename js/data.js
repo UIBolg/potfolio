@@ -16,14 +16,6 @@ window.SITE = {
   /* `shape` picks the generated cover: "circle", "arch", "grid", "wave", "stack", "split", "phone" or "chart".
      Add `image: "images/your-file.jpg"` to use a real screenshot instead. */
   projects: [
-    { title: "Beyond One", category: "Telecom", year: "2023 — Now", shape: "split",
-      client: "Virgin Mobile & Friendi, KSA", role: "Multi-brand UX & UI",
-      desc: "One telecom app, two brands. I adapted a single product to the Virgin Mobile and Friendi identities inside a shared design system built on colour tokens and variables.",
-      tools: ["Figma", "Tokens & variables"] },
-    { title: "SendPoint & DeliveryPoint", category: "Platform", year: "2023 — Now", shape: "stack",
-      client: "Leading Point Software", role: "UX & UI",
-      desc: "A digital incentives platform and a delivery management app: two connected products designed from user flows to dev-ready UI.",
-      tools: ["Figma"] },
     { title: "PetPort", category: "Freelance", year: "2024 — 2026", shape: "circle",
       client: "Freelance", role: "Full UX process, solo",
       desc: "A pet management mobile app. I led the whole UX process on my own: research, personas, pain points, problem statement, ideation, user flows, wireframes, UI design and an interactive prototype.",

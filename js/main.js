@@ -49,6 +49,7 @@
 
   const cats = ["All", ...new Set(D.projects.map((p) => p.category))];
   const filters = $("#filters");
+  if (cats.length <= 2) filters.hidden = true;
   cats.forEach((c, i) => {
     const b = el("button", "", esc(c));
     b.type = "button";
