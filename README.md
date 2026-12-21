@@ -1,6 +1,6 @@
 # Portfolio — Minimal · Mint
 
-A minimal, mint-green portfolio for a graphic and visual designer.
+The portfolio of Nagham Alhamad, UI/UX designer, in a minimal mint-green style.
 It is plain HTML, CSS and JavaScript, with no build step.
 
 - **Home**: your name, your title, a short intro and an index of the other pages.

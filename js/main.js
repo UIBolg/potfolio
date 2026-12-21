@@ -10,7 +10,7 @@
   document.querySelectorAll("[data-bind]").forEach((n) => { n.textContent = bind[n.dataset.bind] ?? ""; });
   document.title = `${D.name} — ${D.title}`;
   $("#year").textContent = new Date().getFullYear();
-  $("#status").textContent = D.available ? "Available for new projects" : "Currently booked";
+  $("#status").textContent = D.status || "";
 
   /* ---------- generated minimal covers ---------- */
   const C = { wash: "#e6f7ee", mint: "#a8ecc9", mid: "#6fd8a6", deep: "#2fae78", ink: "#0f2a20", white: "#ffffff" };
@@ -23,7 +23,11 @@
     wave: () => { let s = `<rect width="400" height="300" fill="${C.wash}"/>`;
       [C.mint, C.mid, C.deep, C.ink].forEach((f, i) => { const y = 120 + i * 40; s += `<path d="M0 ${y} C 70 ${y - 40}, 130 ${y + 40}, 200 ${y} S 330 ${y - 40}, 400 ${y} V300 H0z" fill="${f}" opacity="${i === 3 ? .9 : 1}"/>`; });
       return s; },
-    stack: () => `<rect width="400" height="300" fill="${C.mint}"/><g transform="rotate(-8 200 150)"><rect x="120" y="70" width="150" height="190" rx="6" fill="${C.white}"/><rect x="138" y="96" width="80" height="8" rx="4" fill="${C.deep}"/><rect x="138" y="114" width="110" height="4" rx="2" fill="${C.mid}"/><rect x="138" y="124" width="96" height="4" rx="2" fill="${C.mid}"/></g><rect x="150" y="50" width="150" height="190" rx="6" fill="${C.deep}"/><text x="225" y="160" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="44" fill="${C.white}">Salt</text>`,
+    stack: () => `<rect width="400" height="300" fill="${C.mint}"/><g transform="rotate(-8 200 150)"><rect x="120" y="70" width="150" height="190" rx="6" fill="${C.white}"/><rect x="138" y="96" width="80" height="8" rx="4" fill="${C.deep}"/><rect x="138" y="114" width="110" height="4" rx="2" fill="${C.mid}"/><rect x="138" y="124" width="96" height="4" rx="2" fill="${C.mid}"/></g><rect x="150" y="50" width="150" height="190" rx="6" fill="${C.deep}"/><rect x="172" y="80" width="70" height="10" rx="5" fill="${C.white}"/><rect x="172" y="100" width="106" height="5" rx="2.5" fill="${C.mint}"/><rect x="172" y="112" width="92" height="5" rx="2.5" fill="${C.mint}"/><circle cx="225" cy="185" r="28" fill="${C.mint}"/>`,
+    phone: () => `<rect width="400" height="300" fill="${C.mint}"/><circle cx="300" cy="80" r="46" fill="${C.wash}"/><rect x="148" y="40" width="112" height="230" rx="22" fill="${C.ink}"/><rect x="155" y="47" width="98" height="216" rx="16" fill="${C.white}"/><rect x="167" y="66" width="74" height="44" rx="10" fill="${C.deep}"/><rect x="167" y="120" width="50" height="6" rx="3" fill="${C.mid}"/>${[0, 1, 2].map((i) => `<circle cx="174" cy="${146 + i * 26}" r="7" fill="${C.wash}"/><rect x="188" y="${142 + i * 26}" width="${48 - i * 8}" height="8" rx="4" fill="${C.mint}"/>`).join("")}<rect x="167" y="228" width="74" height="22" rx="11" fill="${C.mid}"/>`,
+    chart: () => { let s = `<rect width="400" height="300" fill="${C.white}"/><rect x="40" y="40" width="320" height="220" rx="14" fill="${C.wash}"/>`;
+      [70, 120, 95, 160, 135, 190].forEach((h, i) => { s += `<rect x="${78 + i * 44}" y="${232 - h}" width="26" height="${h}" rx="6" fill="${i === 5 ? C.deep : i % 2 ? C.mid : C.mint}"/>`; });
+      return s + `<path d="M91 150 L135 118 L179 132 L223 86 L267 100 L311 60" fill="none" stroke="${C.ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="311" cy="60" r="6" fill="${C.ink}"/>`; },
     split: () => `<rect width="400" height="300" fill="${C.white}"/><rect x="200" width="200" height="300" fill="${C.deep}"/>${[0, 1, 2].map((i) => `<rect x="${92 + i * 80}" y="95" width="56" height="110" rx="4" fill="${[C.mint, C.wash, C.mid][i]}" stroke="${C.ink}" stroke-opacity=".08"/>`).join("")}`,
   };
   const cover = (p) => p.image
@@ -72,12 +76,12 @@
   /* ---------- CV ---------- */
   const timeline = (list, target) => list.forEach((r) => {
     $(target).append(el("li", "", `<span class="when">${esc(r.when)}</span>
-      <div><p class="what">${esc(r.what)}</p><p class="where">${esc(r.where)}</p>${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}</div>`));
+      <div><p class="what">${esc(r.what)}</p><p class="where">${esc(r.where)}</p>${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}${r.points ? `<ul class="points">${r.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>`));
   });
   timeline(D.experience, "#experience");
   timeline(D.education, "#education");
   const fill = (list, target) => list.forEach((t) => $(target).append(el("li", "", esc(t))));
-  fill(D.skills, "#skills"); fill(D.tools, "#tools"); fill(D.languages, "#languages"); fill(D.awards, "#awards");
+  fill(D.skills, "#skills"); fill(D.tools, "#tools"); fill(D.softSkills, "#softSkills"); fill(D.courses, "#courses");
   $("#print").addEventListener("click", () => window.print());
 
   /* ---------- contact ---------- */
