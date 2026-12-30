@@ -1,5 +1,6 @@
 (() => {
   const D = window.SITE;
+  const emit = (name, detail) => document.dispatchEvent(new CustomEvent(name, { detail }));
   const $ = (s, r = document) => r.querySelector(s);
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -93,6 +94,7 @@
     $("#mFacts").innerHTML = [["Client", p.client], ["Role", p.role], ["Tools", (p.tools || []).join(", ")]]
       .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v || "—")}</dd></div>`).join("");
     modal.showModal();
+    emit("project:open", modal);
   }
   modal.querySelector(".close").addEventListener("click", () => modal.close());
   modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
@@ -112,7 +114,7 @@
   D.links.forEach(([label, url]) => $("#socials").append(el("li", "", `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} <span aria-hidden="true">↗</span></a>`)));
   const hint = $("#copyHint");
   $("#copy").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(D.email); hint.textContent = "Copied"; }
+    try { await navigator.clipboard.writeText(D.email); hint.textContent = "Copied"; emit("email:copied", hint); }
     catch { location.href = `mailto:${D.email}`; }
     setTimeout(() => (hint.textContent = "Copy"), 1800);
   });
@@ -123,11 +125,12 @@
     let ok = true;
     form.querySelectorAll("input, textarea").forEach((f) => { const bad = !f.checkValidity(); f.classList.toggle("invalid", bad); if (bad) ok = false; });
     const note = $("#formNote");
-    if (!ok) { note.style.color = "#c25b5b"; note.textContent = "Please fill in every field with a valid email."; return; }
+    if (!ok) { note.style.color = "#c25b5b"; note.textContent = "Please fill in every field with a valid email."; emit("form:error", form.querySelectorAll(".invalid")); return; }
     const d = Object.fromEntries(new FormData(form));
     const body = `${d.message}\n\n— ${d.name} (${d.email})`;
     location.href = `mailto:${D.email}?subject=${encodeURIComponent(`Hello from ${d.name}`)}&body=${encodeURIComponent(body)}`;
     note.style.color = ""; note.textContent = "Opening your email app…";
+    emit("form:sent", note);
     form.reset();
   });
 
@@ -143,6 +146,7 @@
       else a.removeAttribute("aria-current");
     });
     window.scrollTo({ top: 0, behavior: "instant" });
+    emit("page:shown", target);
   }
   window.addEventListener("hashchange", route);
   route();

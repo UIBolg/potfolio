@@ -18,3 +18,9 @@ Colours are set as variables at the top of `css/style.css` (`--sage`, `--sage-de
 ## Run
 
 Open `index.html` in a browser, or serve the folder with any static host (GitHub Pages works).
+
+## Animation
+
+Animations use [Motion](https://motion.dev) (MIT). `js/vendor/motion.min.js` is a 15 KB build with only `animate`, `inView`, `stagger`, `hover` and `press`.
+`js/motion.js` holds every animation: page changes, scroll reveals, the project window, and feedback on copy, form errors and button presses.
+Nothing moves when the visitor's system asks for reduced motion, and the site still works if the file fails to load.

@@ -80,8 +80,6 @@ nav a[aria-current="page"]::after, nav a:hover::after { transform: scaleX(1); }
 /* Pages */
 main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 var(--pad); }
 .page { padding: clamp(48px, 9vh, 110px) 0 90px; position: relative; }
-.page:not([hidden]) { animation: rise .9s var(--ease) both; }
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 
 .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; padding-bottom: 30px; margin-bottom: 48px; border-bottom: 1px solid var(--line); }
 h2 { font-family: var(--serif); font-size: clamp(40px, 5.6vw, 72px); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
@@ -111,11 +109,9 @@ h3 { font-size: 12px; font-weight: 400; text-transform: uppercase; letter-spacin
 .star { color: var(--gold); font-size: 14px; }
 .hero { font-family: var(--serif); font-size: clamp(56px, 10.5vw, 160px); font-weight: 600; line-height: .95; letter-spacing: -.055em; margin: 34px 0 48px; }
 .hero .line { display: block; overflow: hidden; padding-bottom: .16em; margin-bottom: -.1em; }
-.hero .line > * { display: inline-block; animation: up 1.2s var(--ease) both; }
-.hero .line:nth-child(2) > * { animation-delay: .12s; }
+.hero .line > * { display: inline-block; }
 .hero em { color: var(--sage-deep); padding-left: .5em; position: relative; }
 .hero em::before { content: "✦"; position: absolute; left: .02em; top: .34em; font-size: .22em; font-style: normal; color: var(--gold); }
-@keyframes up { from { transform: translateY(105%); } }
 .hero-foot { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; align-items: start; max-width: 1000px; padding-top: 28px; border-top: 1px solid var(--line); }
 .role { font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
 .intro { font-size: 18px; line-height: 1.7; color: var(--muted); max-width: 54ch; }
@@ -207,9 +203,8 @@ h3 { font-size: 12px; font-weight: 400; text-transform: uppercase; letter-spacin
 /* Modal */
 dialog { border: 0; padding: 0; border-radius: 6px; width: min(900px, calc(100% - 32px)); max-height: calc(100% - 48px); margin: auto; background: var(--paper); color: var(--ink); box-shadow: 0 40px 90px -30px rgba(60, 45, 20, .45); }
 dialog::backdrop { background: rgba(60, 55, 40, .3); backdrop-filter: blur(8px); }
-dialog[open] { animation: pop .5s var(--ease); display: grid; grid-template-columns: 1fr 1.15fr; overflow: hidden; }
+dialog[open] { display: grid; grid-template-columns: 1fr 1.15fr; overflow: hidden; }
 dialog[open] .m-body { overflow-y: auto; max-height: calc(100vh - 48px); }
-@keyframes pop { from { opacity: 0; transform: translateY(20px) scale(.98); } }
 .close { position: absolute; right: 16px; top: 16px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255, 253, 248, .92); font-size: 22px; cursor: pointer; z-index: 2; }
 .close:hover { background: var(--champagne); }
 .m-cover { min-height: 460px; background: var(--sage-wash); position: relative; overflow: hidden; }
@@ -254,6 +249,7 @@ dialog[open] .m-body { overflow-y: auto; max-height: calc(100vh - 48px); }
 @media print {
   .top, .foot, .skip, #print, .blinds, .aura, .page:not(#cv) { display: none !important; }
   body::before { display: none; }
+  [style*="opacity"] { opacity: 1 !important; transform: none !important; }
   #cv { display: block !important; padding: 0; }
   body { background: #fff; }
 }
