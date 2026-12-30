@@ -47,12 +47,34 @@
       <ul class="pins" id="pins" aria-label="Projects on the map"></ul>
     </section>
 
-    <!-- WORK: each project a notebook entry -->
+    <!-- WORK: the projects as a fanned deck of cards, like screens laid out on a table -->
     <section class="sec container" id="work" aria-labelledby="work-h">
-      <div class="sec-head">
+      <div class="sec-head split">
         <h2 id="work-h">My work</h2>
+        <p class="muted">Three products I designed, each from the first question to screens developers can build from.</p>
       </div>
-      <ul class="entries" id="grid"></ul>
+      <div class="deck" id="deck">
+        <ul class="deck-track" id="grid"></ul>
+      </div>
+      <div class="deck-caption">
+        <button type="button" class="btn round deck-step" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="deck-info" aria-live="polite">
+          <h3 id="deckTitle"></h3>
+          <p class="muted" id="deckDesc"></p>
+          <ul class="chips quiet" id="deckTools"></ul>
+          <button type="button" class="btn" id="deckOpen">Open project</button>
+        </div>
+        <button type="button" class="btn round deck-step" data-step="1" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </section>
+
+    <!-- PROCESS: four steps, each shown, not told -->
+    <section class="sec container" id="process" aria-labelledby="process-h">
+      <div class="sec-head split">
+        <h2 id="process-h">How I work</h2>
+        <p class="muted">The same four steps on every product, whether I own it alone or with a team.</p>
+      </div>
+      <ol class="steps" id="steps"></ol>
     </section>
 
     <!-- ABOUT -->
@@ -136,8 +158,15 @@
 
   <footer class="foot">
     <div class="foot-in container">
-      <p class="foot-mark">Nagham Alhamad</p>
-      <nav aria-label="Footer">
+      <div class="foot-brand">
+        <p class="foot-mark">Nagham Alhamad</p>
+        <p class="foot-sub" data-bind="location"></p>
+      </div>
+      <div class="foot-panel">
+        <button class="pill" id="footCopy" type="button"><span data-bind="email"></span><span class="pill-hint" id="footHint">Copy</span></button>
+        <dl class="foot-rows" id="footRows"></dl>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
         <a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
       </nav>
       <p class="foot-c">© <span id="year"></span> <span data-bind="name"></span></p>

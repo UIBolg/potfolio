@@ -44,6 +44,14 @@ window.SITE = {
       tools: ["Figma", "React"] },
   ],
 
+  /* "How I work": [title, sentence]. The pictures above each are built in main.js. */
+  process: [
+    ["Start with the questions", "I turn business requirements into user flows before I draw a screen."],
+    ["Build the system", "Colour tokens, variables and reusable components, so every brand stays consistent."],
+    ["Design every screen", "Web and mobile, from wireframes to dev-ready UI and an interactive prototype."],
+    ["Check it with people", "I present to clients, test with users and guide decisions with UX best practice."],
+  ],
+
   /* CV — newest first */
   experience: [
     { when: "Dec 2022 to now", what: "UI/UX Designer", where: "Leading Point Software",

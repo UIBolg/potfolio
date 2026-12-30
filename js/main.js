@@ -43,18 +43,62 @@
       <g class="ph ph-front">${phone(102, 86, bg, light, a)}</g></svg>`;
   }
 
+  /* Work: a fanned deck. The card in front is the one shown; the others lean away to each side. */
   const grid = $("#grid");
-  D.projects.forEach((p, i) => {
-    const li = el("li", "entry card");
-    li.innerHTML = `<p class="entry-head"><span>${esc(p.category)}</span><span class="num">${esc(p.year)}</span></p>
-      <button type="button" class="card-cover" aria-label="Open ${esc(p.title)}">${cover(p)}</button>
-      <div class="card-text">
-        <h3>${esc(p.title)}</h3>
-        <p class="desc">${esc(p.desc)}</p>
-      </div>
-      <dl class="cells notebook"><div><dt>Role</dt><dd>${esc(p.role || "Not given")}</dd></div><div><dt>Client</dt><dd>${esc(p.client || "Not given")}</dd></div><div class="wide"><dt>Tools</dt><dd>${esc((p.tools || []).join(", "))}</dd></div></dl>`;
-    li.querySelector("button").addEventListener("click", () => openProject(p, i));
+  const cards = D.projects.map((p, i) => {
+    const li = el("li", "deck-card");
+    li.innerHTML = `<button type="button" class="card-cover" aria-label="${esc(p.title)}">${cover(p)}</button>`;
+    li.querySelector("button").addEventListener("click", () => (i === active ? openProject(p, i) : show(i)));
     grid.append(li);
+    return li;
+  });
+  let active = 0;
+  function show(n) {
+    const N = cards.length;
+    active = (n + N) % N;
+    cards.forEach((c, i) => {
+      let d = i - active;
+      if (d > N / 2) d -= N;
+      if (d < -N / 2) d += N;
+      c.style.setProperty("--d", d);
+      c.style.setProperty("--ad", Math.abs(d));
+      c.classList.toggle("front", d === 0);
+      const b = c.querySelector("button");
+      b.setAttribute("aria-label", d === 0 ? `Open ${D.projects[i].title}` : `Show ${D.projects[i].title}`);
+    });
+    const p = D.projects[active];
+    $("#deckTitle").textContent = p.title;
+    $("#deckDesc").textContent = p.desc;
+    $("#deckTools").innerHTML = [p.role, ...(p.tools || [])].map((t) => `<li>${esc(t)}</li>`).join("");
+  }
+  show(0);
+  document.querySelectorAll(".deck-step").forEach((b) => b.addEventListener("click", () => show(active + +b.dataset.step)));
+  $("#deckOpen").addEventListener("click", () => openProject(D.projects[active], active));
+  $("#deck").addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { show(active + 1); cards[active].querySelector("button").focus(); e.preventDefault(); }
+    if (e.key === "ArrowLeft") { show(active - 1); cards[active].querySelector("button").focus(); e.preventDefault(); }
+  });
+  let swipeX = null;
+  $("#deck").addEventListener("pointerdown", (e) => { swipeX = e.clientX; });
+  $("#deck").addEventListener("pointerup", (e) => { if (swipeX !== null && Math.abs(e.clientX - swipeX) > 50) show(active + (e.clientX < swipeX ? 1 : -1)); swipeX = null; });
+
+  /* How I work: each step carries a small picture of itself */
+  const VIS = [
+    `<div class="v-ask"><p class="bubble ink">A pet management app</p><p class="bubble">Who uses it every day?</p><p class="bubble">What must it do first?</p><p class="bubble">Where do they get stuck?</p></div>`,
+    `<div class="v-tokens">${["green", "accent", "ink", "water", "hedge"].map((c) => `<span style="background:var(--color-${c})"></span>`).join("")}<p><b>Radius</b> 12, 20, pill</p><p><b>Space</b> 4, 8, 16, 24</p></div>`,
+    `<div class="v-frame"><i class="f-bar"></i><i class="f-top"></i><i></i><i class="f-short"></i><i class="f-tiles"><b></b><b></b><b></b></i><i class="f-cta"></i></div>`,
+    `<div class="v-check"><p>Design review</p><ul><li>Flows approved by the client</li><li>Tested with users</li><li>Specs ready for developers</li></ul></div>`,
+  ];
+  $("#steps").innerHTML = D.process.map(([t, x], i) => `<li class="step"><div class="step-vis notebook" aria-hidden="true">${VIS[i] || ""}</div><h3>${esc(t)}</h3><p class="muted">${esc(x)}</p></li>`).join("");
+
+  /* Footer: email with a copy key, and the places to find her */
+  $("#footRows").innerHTML = [...D.links, ["Resume", "files/Nagham-Alhamad-CV.pdf"]]
+    .map(([k, url]) => `<div><dt>${esc(k)}</dt><dd><a href="${esc(url)}"${k === "Resume" ? " download" : ' target="_blank" rel="noopener"'}>${k === "Resume" ? "Download PDF" : esc(url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a></dd></div>`).join("");
+  const footHint = $("#footHint");
+  $("#footCopy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(D.email); footHint.textContent = "Copied"; emit("email:copied", footHint); }
+    catch { location.href = `mailto:${D.email}`; }
+    setTimeout(() => (footHint.textContent = "Copy"), 1800);
   });
 
   /* The projects pinned on the hero map, a different mark for each */

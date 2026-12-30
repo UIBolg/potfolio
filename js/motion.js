@@ -33,7 +33,7 @@
   cat.addEventListener("pointerenter", () => cat.classList.contains("idle") && animate(catImg, { transform: ["none", "translateY(-10%) rotate(-4deg)", "none"] }, { duration: 0.5, ease }));
 
   /* The one reveal: entries open as they come into view */
-  document.querySelectorAll(".card, .sheet, .turn").forEach((el, i) => {
+  document.querySelectorAll(".step, .sheet, .turn, .deck").forEach((el, i) => {
     inView(el, () => {
       animate(el, { opacity: [0.001, 1], transform: ["translateY(20px)", "none"] }, { duration: 0.6, delay: (i % 3) * 0.08, ease })
         .finished.then(() => { el.style.opacity = ""; el.style.transform = ""; });
