@@ -140,6 +140,37 @@
     form.reset();
   });
 
+  /* ---------- life: ribbons, falling leaves, hand-drawn underlines ---------- */
+  const RIBBON = {
+    skills: D.skills,
+    hello: ["Let’s make something lovely", "Say hello", "Open to new projects", "Coffee is on me"],
+  };
+  document.querySelectorAll("[data-ribbon]").forEach((t) => {
+    const once = RIBBON[t.dataset.ribbon].map((x) => `<span>${esc(x)}</span><b>✦</b>`).join("");
+    t.innerHTML = once + once + once + once;
+  });
+  const LEAF = '<svg viewBox="0 0 40 60"><path d="M20 2C34 16 38 36 20 58 2 36 6 16 20 2Z"/><path d="M20 8V56" stroke="rgba(255,255,255,.35)" stroke-width="1.5" fill="none"/></svg>';
+  $("#leaves").innerHTML = Array.from({ length: 7 }, (_, i) => `<i class="leaf" style="--x:${8 + i * 13}%;--d:${9 + (i % 3) * 3}s;--w:${i * -2.1}s;--s:${0.6 + (i % 4) * 0.18}">${LEAF}</i>`).join("");
+  document.querySelectorAll(".sec h2").forEach((h) => h.insertAdjacentHTML("beforeend",
+    '<svg class="squiggle" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C 40 2, 70 20, 110 10 S 180 2, 220 12 S 280 18, 296 8" pathLength="1"/></svg>'));
+
+  /* Underlines draw themselves and the character peeks in when they come into view */
+  const seenIO = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add("in"); seenIO.unobserve(en.target); }
+  }), { threshold: 0.6 });
+  document.querySelectorAll(".squiggle, .peek, .scene").forEach((n) => seenIO.observe(n));
+
+  /* Cards lean toward the pointer */
+  document.querySelectorAll(".card-cover").forEach((c) => {
+    c.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const r = c.getBoundingClientRect();
+      c.style.setProperty("--rx", `${((e.clientY - r.top) / r.height - 0.5) * -8}deg`);
+      c.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 10}deg`);
+    });
+    c.addEventListener("pointerleave", () => { c.style.removeProperty("--rx"); c.style.removeProperty("--ry"); });
+  });
+
   /* ---------- nav: mark the section in view ---------- */
   const links = [...document.querySelectorAll("nav a")];
   const io = new IntersectionObserver((entries) => entries.forEach((en) => {

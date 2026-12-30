@@ -215,12 +215,87 @@ dialog[open] .m-body { overflow-y: auto; max-height: calc(100vh - 48px); }
 .m-facts dt { font-size: 14px; font-weight: 700; color: var(--terra-text); }
 .m-facts dd { margin-top: 2px; font-size: 16px; font-weight: 500; }
 
+
+/* ---------- Life ---------- */
+/* Hero: a warm sun behind her and leaves drifting down */
+.sun { position: absolute; left: 50%; top: 14%; width: 150%; aspect-ratio: 1; border-radius: 50%; translate: -50% 0; background: #ecd3b8; z-index: -1; animation: glow 9s ease-in-out infinite; }
+.sun::after { content: ""; position: absolute; inset: 14%; border-radius: 50%; background: #f1dcc4; }
+@keyframes glow { 50% { scale: 1.05; } }
+.leaves { position: absolute; inset: 0 -5vw; pointer-events: none; overflow: hidden; z-index: 0; }
+.leaf { position: absolute; top: -60px; left: var(--x); width: calc(26px * var(--s)); fill: var(--olive); opacity: .75; animation: fall var(--d) linear var(--w) infinite; }
+.leaf:nth-child(3n) { fill: var(--terracotta); }
+.leaf:nth-child(4n) { fill: #a7ae86; }
+.leaf svg { display: block; width: 100%; height: auto; animation: flutter 2.4s ease-in-out infinite alternate; }
+@keyframes fall { to { transform: translate(60px, 105svh) rotate(260deg); } }
+@keyframes flutter { from { transform: rotate(-25deg) translateX(-8px); } to { transform: rotate(25deg) translateX(8px); } }
+.hero, .me, .scroll-cue { position: relative; z-index: 1; }
+.scroll-cue { position: absolute; }
+
+/* Her cat, who walks in and sits at her feet */
+.cat { position: absolute; left: 40.1%; top: 71.3%; width: 57.3%; z-index: 2; transform-origin: 50% 100%; }
+.cat img { width: 100%; height: auto; transform-origin: 50% 100%; filter: drop-shadow(0 10px 8px rgba(80, 50, 30, .18)); }
+.cat.idle img { animation: purr 3.2s ease-in-out infinite; }
+@keyframes purr { 50% { transform: scale(1.015, .985); } }
+
+/* Moving ribbons between sections */
+.ribbon { width: 100vw; margin-left: calc(50% - 50vw); background: var(--burgundy); color: var(--paper); overflow: hidden; padding: 16px 0; rotate: -1.6deg; position: relative; z-index: 2; }
+.ribbon.olive { background: var(--olive); rotate: 1.4deg; margin-top: 40px; }
+main > .ribbon { width: 100vw; }
+.ribbon-track { display: flex; width: max-content; gap: 28px; align-items: center; font-family: var(--display); font-size: clamp(22px, 2.6vw, 34px); white-space: nowrap; animation: slide 40s linear infinite; }
+.ribbon-track.rev { animation-direction: reverse; }
+.ribbon-track b { font-family: var(--sans); font-size: .7em; color: #f1c9a8; }
+.ribbon:hover .ribbon-track { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* Headings get a hand-drawn underline */
+.sec h2 { position: relative; display: inline-block; }
+.squiggle { position: absolute; left: 0; bottom: -.18em; width: 100%; height: .3em; overflow: visible; }
+.squiggle path { fill: none; stroke: var(--terracotta); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s var(--ease) .2s; vector-effect: non-scaling-stroke; }
+.squiggle.in path { stroke-dashoffset: 0; }
+
+/* She peeks into "My work" */
+.peek { position: absolute; right: 2%; bottom: -48px; height: 170px; width: auto; transform: translateY(40px) rotate(8deg); opacity: 0; transition: transform .9s cubic-bezier(.3, 1.5, .5, 1), opacity .5s; pointer-events: none; }
+.peek.in { transform: none; opacity: 1; animation: lean 4s ease-in-out 1s infinite; }
+@keyframes lean { 50% { rotate: -3deg; } }
+#work .head { margin-bottom: 64px; }
+
+/* Cards lean in 3D toward the pointer */
+.grid { perspective: 1200px; }
+.card-cover { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .3s ease-out, box-shadow .5s var(--ease); }
+.card-cover:hover, .card-cover:focus-visible { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px); }
+
+/* About sits on a soft olive band */
+.sec.tint { position: relative; border-top: 0; }
+.sec.tint::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); background: var(--olive-wash); z-index: -1; }
+.tint .turn, .tint .likes li { background: var(--paper); }
+
+/* A small garden to end the page */
+.scene { position: relative; height: clamp(180px, 22vw, 280px); margin-top: 40px; overflow: hidden; }
+.hills { position: absolute; inset: auto 0 0; width: 100%; height: 100%; }
+.scene-me { position: absolute; left: 50%; bottom: 14%; height: 62%; width: auto; translate: -50% 0; transform: translateY(120%); transition: transform 1s cubic-bezier(.3, 1.4, .5, 1); }
+.scene.in .scene-me { transform: none; animation: hopping 2.8s ease-in-out 1.2s infinite; }
+@keyframes hopping { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-14px); } }
+.scene-plant { position: absolute; bottom: 12%; height: 26%; width: auto; }
+.p1 { left: 18%; } .p2 { right: 20%; bottom: 18%; height: 18%; }
+.fly { position: absolute; width: 22px; height: 16px; top: 30%; left: 30%; animation: wander 14s ease-in-out infinite; }
+.fly::before, .fly::after { content: ""; position: absolute; top: 0; width: 11px; height: 14px; border-radius: 60% 40% 60% 40%; background: var(--terracotta); animation: wing .25s ease-in-out infinite alternate; }
+.fly::before { left: 0; transform-origin: right center; }
+.fly::after { right: 0; transform-origin: left center; border-radius: 40% 60% 40% 60%; }
+.b2 { left: 62%; top: 22%; animation-delay: -5s; animation-duration: 17s; }
+.b2::before, .b2::after { background: #e7b65a; }
+.b3 { left: 78%; top: 44%; animation-delay: -9s; scale: .8; }
+.b3::before, .b3::after { background: #f0d6d0; }
+@keyframes wing { to { scale: .25 1; } }
+@keyframes wander { 25% { translate: 80px -30px; } 50% { translate: 20px -60px; } 75% { translate: -70px -20px; } }
+.foot { background: var(--olive); color: #fffdf8; border-top: 0; margin-top: -1px; }
+
 /* Responsive */
 @media (max-width: 900px) {
   .hero-wrap { grid-template-columns: 1fr; text-align: left; padding-top: 16px; min-height: 0; gap: 8px; }
   .me { height: min(62svh, 520px); }
   .f1, .f4 { left: -60%; } .f2, .f3, .f5 { right: -60%; }
   .scroll-cue { position: static; }
+  .peek { height: 120px; bottom: -36px; }
   .about, .cv, .contact { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
@@ -240,12 +315,15 @@ dialog[open] .m-body { overflow-y: auto; max-height: calc(100vh - 48px); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .leaves, .fly { display: none; }
+  .squiggle path { stroke-dashoffset: 0; }
+  .peek, .scene-me { opacity: 1; transform: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
 /* Print: the CV only */
 @media print {
-  .top, .foot, .skip, #print, .blinds, main > section:not(#experience) { display: none !important; }
+  .top, .foot, .skip, #print, .blinds, .ribbon, .scene, main > section:not(#experience) { display: none !important; }
   body::before { display: none; }
   [style*="opacity"] { opacity: 1 !important; transform: none !important; }
   .sec { padding: 0; border: 0; }

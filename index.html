@@ -30,8 +30,11 @@
     <!-- HERO: only the name, with the character beside it -->
     <section class="hero-wrap" id="top">
       <h1 class="hero" id="heroName"></h1>
+      <div class="leaves" id="leaves" aria-hidden="true"></div>
       <div class="me" id="me" aria-hidden="true">
-        <img class="me-img" src="images/character/main.webp" alt="" width="389" height="1255">
+        <div class="sun"></div>
+        <img class="me-img" src="images/character/main.webp" alt="" width="389" height="1252">
+        <div class="cat idle" id="cat"><img src="images/character/cat.webp" alt="" width="223" height="362"></div>
         <img class="float f1" src="images/character/icon-coffee.webp" alt="" data-depth="18">
         <img class="float f2" src="images/character/icon-design.webp" alt="" data-depth="30">
         <img class="float f3" src="images/character/icon-garden.webp" alt="" data-depth="12">
@@ -41,16 +44,19 @@
       <a class="scroll-cue" href="#work">See my work <span aria-hidden="true">↓</span></a>
     </section>
 
+    <div class="ribbon" aria-hidden="true"><div class="ribbon-track" data-ribbon="skills"></div></div>
+
     <!-- WORK -->
     <section class="sec" id="work" aria-labelledby="work-h">
       <div class="head">
         <h2 id="work-h">My work</h2>
+        <img class="peek" src="images/character/threeq.webp" alt="" width="92" height="290" loading="lazy">
       </div>
       <ul class="grid" id="grid"></ul>
     </section>
 
     <!-- ABOUT -->
-    <section class="sec" id="about" aria-labelledby="about-h">
+    <section class="sec tint" id="about" aria-labelledby="about-h">
       <div class="head"><h2 id="about-h">A little about me</h2></div>
       <div class="about">
         <figure class="turn" id="turn">
@@ -97,6 +103,8 @@
       </div>
     </section>
 
+    <div class="ribbon olive" aria-hidden="true"><div class="ribbon-track rev" data-ribbon="hello"></div></div>
+
     <!-- CONTACT -->
     <section class="sec" id="contact" aria-labelledby="talk-h">
       <div class="head"><h2 id="talk-h">Let’s talk</h2></div>
@@ -121,6 +129,17 @@
       </div>
     </section>
   </main>
+
+  <div class="scene" aria-hidden="true">
+    <svg class="hills" viewBox="0 0 1440 260" preserveAspectRatio="none">
+      <path d="M0 150 C 180 70 340 80 520 140 S 860 210 1040 130 S 1320 60 1440 110 V260 H0Z" fill="#a7ae86"/>
+      <path d="M0 200 C 220 140 420 150 640 196 S 1020 240 1240 180 S 1400 160 1440 170 V260 H0Z" fill="#6b7a4e"/>
+    </svg>
+    <img class="scene-plant p1" src="images/character/icon-garden.webp" alt="" loading="lazy">
+    <img class="scene-me" src="images/character/front.webp" alt="" loading="lazy">
+    <img class="scene-plant p2" src="images/character/icon-coffee.webp" alt="" loading="lazy">
+    <i class="fly b1"></i><i class="fly b2"></i><i class="fly b3"></i>
+  </div>
 
   <footer class="foot">
     <span>© <span id="year"></span> <span data-bind="name"></span></span>

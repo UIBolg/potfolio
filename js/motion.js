@@ -14,6 +14,24 @@
   animate(".me-img", { opacity: [0, 1], transform: ["translateY(40px)", "none"] }, { duration: 0.9, delay: 0.25, ease }).finished.then(() => { document.querySelector(".me-img").style.transform = ""; });
   animate(".float", { opacity: [0, 1], scale: [0.4, 1] }, { duration: 0.6, delay: stagger(0.09, { startDelay: 0.7 }), ease: [0.3, 1.5, 0.5, 1] });
 
+  /* The cat walks in from the left in little hops, then sits down at her feet */
+  const cat = document.getElementById("cat"), catImg = cat.querySelector("img");
+  const walkIn = () => {
+    cat.classList.remove("idle");
+    cat.style.transform = "";
+    const dist = cat.getBoundingClientRect().right + 40;
+    const hops = 7, dur = 2.8;
+    animate(cat, { transform: [`translateX(${-dist}px)`, "none"] }, { duration: dur, ease: [0.4, 0, 0.3, 1] });
+    animate(catImg, { transform: ["translateY(0) rotate(4deg)", "translateY(-14%) rotate(-3deg)", "translateY(0) rotate(4deg)"] }, { duration: dur / hops, repeat: hops - 1, ease: "easeOut" })
+      .finished.then(() => animate(catImg, { transform: ["scale(1.06, .92)", "scale(.98, 1.03)", "none"] }, { duration: 0.5, ease }).finished)
+      .then(() => { catImg.style.transform = ""; cat.style.transform = ""; cat.classList.add("idle"); });
+  };
+  cat.style.transform = "translateX(-200vw)";
+  setTimeout(walkIn, 900);
+  /* Tap or hover the cat and it does a happy hop */
+  const hop = () => cat.classList.contains("idle") && animate(catImg, { transform: ["none", "translateY(-10%) rotate(-4deg)", "none"] }, { duration: 0.5, ease });
+  cat.addEventListener("pointerenter", hop);
+
   /* Her things drift away from the pointer, at different depths */
   const me = document.getElementById("me");
   const floats = [...me.querySelectorAll(".float")];
