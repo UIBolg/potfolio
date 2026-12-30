@@ -1,19 +1,20 @@
-# Portfolio — Minimal · Mint
+# Portfolio — Nagham Alhamad
 
-The portfolio of Nagham Alhamad, UI/UX designer, in a soft, editorial style: ivory, sage, champagne and lavender satin.
+The portfolio of Nagham Alhamad, UI/UX designer. It is one scrolling page, starring her illustrated character, in the character's colours: cream, beige, olive, burgundy and terracotta.
 It is plain HTML, CSS and JavaScript, with no build step.
 
-- **Home**: your name, your title, a short intro and an index of the other pages.
-- **Projects**: a filterable grid. Click a project to open its details.
-- **CV**: experience, education, skills, tools, languages and awards. "Download PDF" prints a clean CV.
-- **Contact**: the email address copies with one click, plus social links and a form that opens the visitor's email app.
+- **Hero**: only the name, with the character standing beside it and her things (coffee, laptop, plant, books, palette) floating around her.
+- **Work**: rounded square cards, each a solid colour with 2 phones. On hover the phones fan out. Click a card to open its details.
+- **About**: the character turns around when you drag her or use the arrow buttons. Quick facts and "Away from the screen" interests follow.
+- **Experience**: the CV, with skills and tools. "Download CV" prints a clean CV.
+- **Contact**: the character's face reacts: curious while you type, delighted when you copy the email or send the form.
 
 ## Make it yours
 
-All the text lives in `js/data.js`: your name, title, email, links, projects and CV.
-Each project gets a generated satin cover (set `fabric` to sage, mint, champagne, lavender or blush). To use a real image instead, put it in an `images/` folder and add `image: "images/file.jpg"` to that project.
+All the text lives in `js/data.js`: name, bio, quick facts, interests, email, links, projects and CV.
+Each project card takes a `color`: olive, terracotta or burgundy. To show real screens in the 2 phones, add `screens: ["images/a.png", "images/b.png"]` to that project.
 
-Colours are set as variables at the top of `css/style.css` (`--sage`, `--sage-deep`, `--gold`, `--champagne`, `--lavender`, `--ink`).
+The character pictures are in `images/character/`. Colours and the display font are variables at the top of `css/style.css` (`--display`, `--burgundy`, `--olive`, `--terracotta`, `--ink`).
 
 ## Run
 
@@ -22,5 +23,5 @@ Open `index.html` in a browser, or serve the folder with any static host (GitHub
 ## Animation
 
 Animations use [Motion](https://motion.dev) (MIT). `js/vendor/motion.min.js` is a 15 KB build with only `animate`, `inView`, `stagger`, `hover` and `press`.
-`js/motion.js` holds every animation: page changes, scroll reveals, the project window, and feedback on copy, form errors and button presses.
+`js/motion.js` holds the animations: the name dropping in letter by letter, the character stepping in, her things following the mouse, scroll reveals, one full turn of the character the first time "About" is seen, the project window, and feedback on copy, form errors and button presses.
 Nothing moves when the visitor's system asks for reduced motion, and the site still works if the file fails to load.

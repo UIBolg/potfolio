@@ -9,34 +9,46 @@
   const ease = [0.2, 0.7, 0.1, 1];
   const up = (y = 16) => ({ opacity: [0, 1], transform: [`translateY(${y}px)`, "none"] });
 
-  /* Reveal items once, as they scroll into view */
-  const seen = new WeakSet();
-  function revealOnScroll(selector, root, delayStep = 0.08) {
-    root.querySelectorAll(selector).forEach((el, i) => {
-      if (seen.has(el)) return;
-      seen.add(el);
+  /* Hero: the letters drop in one by one, then she steps in and her things pop up around her */
+  animate("#heroName .ch", { opacity: [0, 1], transform: ["translateY(-60%) rotate(-8deg)", "none"] }, { duration: 0.7, delay: stagger(0.04), ease: [0.3, 1.6, 0.5, 1] });
+  animate(".me-img", { opacity: [0, 1], transform: ["translateY(40px)", "none"] }, { duration: 0.9, delay: 0.25, ease }).finished.then(() => { document.querySelector(".me-img").style.transform = ""; });
+  animate(".float", { opacity: [0, 1], scale: [0.4, 1] }, { duration: 0.6, delay: stagger(0.09, { startDelay: 0.7 }), ease: [0.3, 1.5, 0.5, 1] });
+
+  /* Her things drift away from the pointer, at different depths */
+  const me = document.getElementById("me");
+  const floats = [...me.querySelectorAll(".float")];
+  let raf = 0, px = 0, py = 0;
+  window.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    px = e.clientX / innerWidth - 0.5; py = e.clientY / innerHeight - 0.5;
+    if (!raf) raf = requestAnimationFrame(() => {
+      raf = 0;
+      floats.forEach((f) => { const d = +f.dataset.depth; f.style.transform = `translate(${(-px * d).toFixed(1)}px, ${(-py * d).toFixed(1)}px)`; });
+    });
+  }, { passive: true });
+
+  /* Reveal parts once, as they scroll into view */
+  function reveal(selector, step = 0.08) {
+    document.querySelectorAll(selector).forEach((el, i) => {
       el.style.opacity = "0";
       inView(el, () => {
-        animate(el, up(20), { duration: 0.7, delay: (i % 4) * delayStep, ease }).finished.then(() => { el.style.opacity = ""; });
-      }, { amount: 0.2 });
+        animate(el, up(22), { duration: 0.7, delay: (i % 3) * step, ease }).finished.then(() => { el.style.opacity = ""; el.style.transform = ""; });
+      }, { amount: 0.15 });
     });
   }
+  reveal(".sec .head");
+  reveal(".card, .turn, .about-text, .likes li, .timeline > li, .cv-side h3, .cv-side ul, .contact > *");
 
-  /* Page change: the new page rises in, then its parts follow */
-  document.addEventListener("page:shown", ({ detail: page }) => {
-    animate(page, { opacity: [0, 1] }, { duration: 0.45, ease });
-    if (page.id === "home") {
-      animate(".hero .line > *", { transform: ["translateY(105%)", "none"] }, { duration: 1, delay: stagger(0.1), ease });
-      animate(".hero-foot, .index li", up(14), { duration: 0.7, delay: stagger(0.07, { startDelay: 0.35 }), ease });
-    } else {
-      animate(page.querySelector(".head"), up(12), { duration: 0.6, ease });
-    }
-    revealOnScroll(".card", page, 0);
-    revealOnScroll(".timeline > li, .cv-side h3, .cv-side ul", page);
-    if (page.id === "contact") animate(".contact > *", up(18), { duration: 0.7, delay: stagger(0.12, { startDelay: 0.1 }), ease });
-  });
+  /* The first time "About" is seen, she turns all the way round once */
+  const stage = document.getElementById("turnStage");
+  const right = document.querySelector('.turn-btn[data-step="1"]');
+  inView(stage, () => {
+    let n = 0;
+    const t = setInterval(() => { right.click(); if (++n === 4) clearInterval(t); }, 380);
+    stage.addEventListener("pointerdown", () => clearInterval(t), { once: true });
+  }, { amount: 0.6 });
 
-  /* Project window opens from where it sits, then its text follows */
+  /* Project window opens, then its text follows */
   document.addEventListener("project:open", ({ detail: modal }) => {
     animate(modal, { opacity: [0, 1], transform: ["translateY(24px) scale(.98)", "none"] }, { duration: 0.5, ease });
     animate(modal.querySelectorAll(".m-body > *"), up(10), { duration: 0.5, delay: stagger(0.05, { startDelay: 0.15 }), ease });
@@ -52,7 +64,7 @@
   });
 
   /* Press: buttons and links give way slightly under the pointer */
-  press(".btn, .filters button, .email, .socials a, nav a, .cover-btn", (el) => {
+  press(".btn, .email, .socials a, nav a, .turn-btn, .scroll-cue", (el) => {
     animate(el, { transform: "scale(.97)" }, { duration: 0.12 });
     return () => animate(el, { transform: "scale(1)" }, { duration: 0.3, ease });
   });
