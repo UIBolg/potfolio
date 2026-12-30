@@ -1,0 +1,30 @@
+[
+ {
+  "shape": "Field Record",
+  "theme": "furrow",
+  "axes": "light/grotesk-sans/warm",
+  "hero": "Poster",
+  "nav": "edge-aligned",
+  "footer": "mast",
+  "imagery": "product",
+  "photos": [],
+  "entry": "redesign",
+  "fingerprint": "survey-map-hero",
+  "sections": [
+   "hero",
+   "work",
+   "about",
+   "experience",
+   "contact",
+   "footer"
+  ],
+  "signature": "the cat walks the dashed route across her survey map",
+  "waived": [
+   "37",
+   "80"
+  ],
+  "prompt": "redesign this website using /hallmark",
+  "date": "2026-12-30",
+  "mode": "build"
+ }
+]

@@ -25,3 +25,7 @@ Open `index.html` in a browser, or serve the folder with any static host (GitHub
 Animations use [Motion](https://motion.dev) (MIT). `js/vendor/motion.min.js` is a 15 KB build with only `animate`, `inView`, `stagger`, `hover` and `press`.
 `js/motion.js` holds the animations: the name dropping in letter by letter, the character stepping in, her things following the mouse, scroll reveals, one full turn of the character the first time "About" is seen, the project window, and feedback on copy, form errors and button presses.
 Nothing moves when the visitor's system asks for reduced motion, and the site still works if the file fails to load.
+
+## Resume
+
+`files/Nagham-Alhamad-CV.pdf` is the downloadable CV, linked from the nav and the Experience section. It is a copy of the original with the phone number taken out. Replace the file to update it; keep the same name.

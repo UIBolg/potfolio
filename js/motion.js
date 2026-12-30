@@ -1,61 +1,44 @@
-/* Motion (motion.dev) — animations that explain a change.
-   Uses the small build in js/vendor/motion.min.js. Nothing moves when the
-   visitor asks the system to reduce motion. */
+/* Motion (motion.dev): once, in view, transforms and opacity only.
+   Uses the small build in js/vendor/motion.min.js. With reduced motion or no
+   script, everything is already in place: the name set, the pins down, the cat sitting. */
 (() => {
   const M = window.Motion;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!M || reduce) return;
   const { animate, inView, stagger, press } = M;
-  const ease = [0.2, 0.7, 0.1, 1];
-  const up = (y = 16) => ({ opacity: [0, 1], transform: [`translateY(${y}px)`, "none"] });
+  const ease = [0.16, 1, 0.3, 1];
 
-  /* Hero: the letters drop in one by one, then she steps in and her things pop up around her */
-  animate("#heroName .ch", { opacity: [0, 1], transform: ["translateY(-60%) rotate(-8deg)", "none"] }, { duration: 0.7, delay: stagger(0.04), ease: [0.3, 1.6, 0.5, 1] });
-  animate(".me-img", { opacity: [0, 1], transform: ["translateY(40px)", "none"] }, { duration: 0.9, delay: 0.25, ease }).finished.then(() => { document.querySelector(".me-img").style.transform = ""; });
-  animate(".float", { opacity: [0, 1], scale: [0.4, 1] }, { duration: 0.6, delay: stagger(0.09, { startDelay: 0.7 }), ease: [0.3, 1.5, 0.5, 1] });
+  /* The name drops in letter by letter, then she settles */
+  animate("#heroName .ch", { opacity: [0, 1], transform: ["translateY(-40%) rotate(-6deg)", "none"] }, { duration: 0.6, delay: stagger(0.035), ease: [0.3, 1.5, 0.5, 1] });
+  animate(".me-img", { opacity: [0, 1], transform: ["translateY(24px)", "none"] }, { duration: 0.8, delay: 0.2, ease });
 
-  /* The cat walks in from the left in little hops, then sits down at her feet */
-  const cat = document.getElementById("cat"), catImg = cat.querySelector("img");
-  const walkIn = () => {
+  /* The pins land in order */
+  animate(".pin", { opacity: [0, 1], transform: ["translateY(-14px)", "none"] }, { duration: 0.5, delay: stagger(0.15, { startDelay: 0.6 }), ease: [0.3, 1.4, 0.5, 1] });
+
+  /* Signature: the cat walks the dashed route across the map in little hops and sits at her feet */
+  const cat = document.getElementById("cat"), catImg = cat.querySelector("img"), route = document.getElementById("route");
+  const walk = () => {
     cat.classList.remove("idle");
-    cat.style.transform = "";
     const dist = cat.getBoundingClientRect().right + 40;
-    const hops = 7, dur = 2.8;
+    const hops = 8, dur = 3;
+    animate(route, { transform: ["scaleX(0)", "scaleX(1)"] }, { duration: dur * 0.9, ease: [0.4, 0, 0.3, 1] });
     animate(cat, { transform: [`translateX(${-dist}px)`, "none"] }, { duration: dur, ease: [0.4, 0, 0.3, 1] });
     animate(catImg, { transform: ["translateY(0) rotate(4deg)", "translateY(-14%) rotate(-3deg)", "translateY(0) rotate(4deg)"] }, { duration: dur / hops, repeat: hops - 1, ease: "easeOut" })
       .finished.then(() => animate(catImg, { transform: ["scale(1.06, .92)", "scale(.98, 1.03)", "none"] }, { duration: 0.5, ease }).finished)
       .then(() => { catImg.style.transform = ""; cat.style.transform = ""; cat.classList.add("idle"); });
   };
   cat.style.transform = "translateX(-200vw)";
-  setTimeout(walkIn, 900);
-  /* Tap or hover the cat and it does a happy hop */
-  const hop = () => cat.classList.contains("idle") && animate(catImg, { transform: ["none", "translateY(-10%) rotate(-4deg)", "none"] }, { duration: 0.5, ease });
-  cat.addEventListener("pointerenter", hop);
+  route.style.transform = "scaleX(0)";
+  setTimeout(() => { cat.style.transform = ""; walk(); }, 900);
+  cat.addEventListener("pointerenter", () => cat.classList.contains("idle") && animate(catImg, { transform: ["none", "translateY(-10%) rotate(-4deg)", "none"] }, { duration: 0.5, ease }));
 
-  /* Her things drift away from the pointer, at different depths */
-  const me = document.getElementById("me");
-  const floats = [...me.querySelectorAll(".float")];
-  let raf = 0, px = 0, py = 0;
-  window.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse") return;
-    px = e.clientX / innerWidth - 0.5; py = e.clientY / innerHeight - 0.5;
-    if (!raf) raf = requestAnimationFrame(() => {
-      raf = 0;
-      floats.forEach((f) => { const d = +f.dataset.depth; f.style.transform = `translate(${(-px * d).toFixed(1)}px, ${(-py * d).toFixed(1)}px)`; });
-    });
-  }, { passive: true });
-
-  /* Reveal parts once, as they scroll into view */
-  function reveal(selector, step = 0.08) {
-    document.querySelectorAll(selector).forEach((el, i) => {
-      el.style.opacity = "0";
-      inView(el, () => {
-        animate(el, up(22), { duration: 0.7, delay: (i % 3) * step, ease }).finished.then(() => { el.style.opacity = ""; el.style.transform = ""; });
-      }, { amount: 0.15 });
-    });
-  }
-  reveal(".sec .head");
-  reveal(".card, .turn, .about-text, .likes li, .timeline > li, .cv-side h3, .cv-side ul, .contact > *");
+  /* The one reveal: entries open as they come into view */
+  document.querySelectorAll(".card, .sheet, .turn").forEach((el, i) => {
+    inView(el, () => {
+      animate(el, { opacity: [0.001, 1], transform: ["translateY(20px)", "none"] }, { duration: 0.6, delay: (i % 3) * 0.08, ease })
+        .finished.then(() => { el.style.opacity = ""; el.style.transform = ""; });
+    }, { amount: 0.15 });
+  });
 
   /* The first time "About" is seen, she turns all the way round once */
   const stage = document.getElementById("turnStage");
@@ -66,24 +49,14 @@
     stage.addEventListener("pointerdown", () => clearInterval(t), { once: true });
   }, { amount: 0.6 });
 
-  /* Project window opens, then its text follows */
+  /* The project window opens */
   document.addEventListener("project:open", ({ detail: modal }) => {
-    animate(modal, { opacity: [0, 1], transform: ["translateY(24px) scale(.98)", "none"] }, { duration: 0.5, ease });
-    animate(modal.querySelectorAll(".m-body > *"), up(10), { duration: 0.5, delay: stagger(0.05, { startDelay: 0.15 }), ease });
+    animate(modal, { opacity: [0, 1], transform: ["translateY(16px)", "none"] }, { duration: 0.4, ease });
   });
 
   /* Feedback */
-  document.addEventListener("email:copied", ({ detail: hint }) => {
-    animate(hint, { transform: ["scale(1)", "scale(1.18)", "scale(1)"] }, { duration: 0.4, ease });
-  });
-  document.addEventListener("form:sent", ({ detail: note }) => animate(note, up(6), { duration: 0.4, ease }));
+  document.addEventListener("email:copied", ({ detail: hint }) => animate(hint, { transform: ["scale(1)", "scale(1.15)", "scale(1)"] }, { duration: 0.35, ease }));
   document.addEventListener("form:error", ({ detail: fields }) => {
-    fields.forEach((f) => animate(f, { transform: ["translateX(0)", "translateX(-6px)", "translateX(6px)", "translateX(-3px)", "translateX(0)"] }, { duration: 0.4 }));
-  });
-
-  /* Press: buttons and links give way slightly under the pointer */
-  press(".btn, .email, .socials a, nav a, .turn-btn, .scroll-cue", (el) => {
-    animate(el, { transform: "scale(.97)" }, { duration: 0.12 });
-    return () => animate(el, { transform: "scale(1)" }, { duration: 0.3, ease });
+    fields.forEach((f) => animate(f, { transform: ["translateX(0)", "translateX(-5px)", "translateX(5px)", "translateX(0)"] }, { duration: 0.35 }));
   });
 })();
