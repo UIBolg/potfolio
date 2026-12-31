@@ -7,24 +7,38 @@ window.SITE = {
   location: "Based in Jordan — working with teams in Saudi Arabia and the UK",
   status: "4 years designing telecom & fintech products",
   intro: "I take products from idea to dev-ready design across web and mobile: from multi-brand apps to products I own end to end as the sole designer, backed by solid design systems and close work with product and development teams.",
+  bio: "A curious and passionate designer who loves creating meaningful experiences, learning languages, caring for her garden, staying active and exploring the world, with her cat always around.",
   email: "naghamalhamad@yahoo.com",
   links: [
     ["LinkedIn", "https://www.linkedin.com/in/naghamalhamad/"],
     ["Behance", "https://www.behance.net/naghamemad1"],
   ],
 
-  /* `fabric` picks the satin cover colour: "sage", "mint", "champagne", "lavender" or "blush".
-     Add `image: "images/your-file.jpg"` to use a real screenshot instead. */
+  /* Quick facts shown in "About" */
+  quick: [
+    ["Role", "UI/UX Designer"],
+    ["Focus", "Product · UX · Design systems"],
+    ["Style", "Minimal · Warm · Functional"],
+    ["Vibe", "Curious · Disciplined · Balanced"],
+  ],
+  /* "Away from the screen": [label, icon file in images/character/] */
+  likes: [
+    ["Design", "icon-design"], ["Languages", "icon-languages"], ["Fitness", "icon-fitness"],
+    ["Gardening", "icon-garden"], ["Reading", "icon-reading"], ["Coffee", "icon-coffee"], ["Creative projects", "icon-creative"],
+  ],
+
+  /* `color` is the card colour: "olive", "terracotta" or "burgundy".
+     Add `screens: ["images/a.png", "images/b.png"]` to show 2 real phone screenshots. */
   projects: [
-    { title: "PetPort", category: "Freelance", year: "2024 — 2026", fabric: "sage",
+    { title: "PetPort", category: "Freelance", year: "2024 — 2026", color: "olive",
       client: "Freelance", role: "Full UX process, solo",
       desc: "A pet management mobile app. I led the whole UX process on my own: research, personas, pain points, problem statement, ideation, user flows, wireframes, UI design and an interactive prototype.",
       tools: ["Figma", "User research", "Prototyping"] },
-    { title: "Circuit", category: "Freelance", year: "2024 — 2026", fabric: "champagne",
+    { title: "Circuit", category: "Freelance", year: "2024 — 2026", color: "terracotta",
       client: "Freelance, Jordan", role: "Product scope & design system",
       desc: "An EV charging app for the Jordanian market. I defined the v1 product scope, created its design system, and researched charging infrastructure to shape the product's features.",
       tools: ["Figma", "Design system", "Research"] },
-    { title: "Banking App", category: "Freelance", year: "2024 — 2026", fabric: "lavender",
+    { title: "Banking App", category: "Freelance", year: "2024 — 2026", color: "burgundy",
       client: "Concept", role: "UI & React prototype",
       desc: "A mobile banking concept with a home dashboard, transactions and a transfer flow, built as an interactive React prototype.",
       tools: ["Figma", "React"] },
