@@ -4,12 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nagham Alhamad — UI/UX Designer</title>
-  <meta name="description" content="Portfolio of Nagham Alhamad, UI/UX designer: telecom and fintech products, design systems, experience and contact.">
-  <meta name="claude:search" content="Warm one-page portfolio of Nagham Alhamad, UI/UX designer, starring her illustrated character: work, about, experience and contact.">
+  <meta name="description" content="Portfolio of Nagham Alhamad, UI/UX designer: telecom and fintech products, design systems, CV and contact.">
+  <meta name="claude:search" content="Soft, editorial sage-and-satin portfolio of Nagham Alhamad, UI/UX designer, with projects, CV and contact.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shrikhand&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="images/character/main.webp">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -17,76 +16,49 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="top">
-    <a class="mark" href="#top" aria-label="Back to top"><span class="dot"></span><span data-bind="name"></span></a>
+    <a class="mark" href="#home" aria-label="Home"><span class="dot"></span><span data-bind="name"></span></a>
     <nav aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#cv">CV</a>
       <a href="#contact">Contact</a>
       <a class="nav-cv" href="files/Nagham-Alhamad-CV.pdf" download>Resume</a>
     </nav>
   </header>
 
   <main id="main">
-    <!-- HERO: only the name, with the character beside it -->
-    <section class="hero-wrap" id="top">
-      <h1 class="hero" id="heroName"></h1>
-      <div class="leaves" id="leaves" aria-hidden="true"></div>
-      <div class="me" id="me" aria-hidden="true">
-        <div class="sun"></div>
-        <img class="me-img" src="images/character/main.webp" alt="" width="389" height="1252">
-        <div class="cat idle" id="cat"><img src="images/character/cat.webp" alt="" width="223" height="362"></div>
-        <img class="float f1" src="images/character/icon-coffee.webp" alt="" data-depth="18">
-        <img class="float f2" src="images/character/icon-design.webp" alt="" data-depth="30">
-        <img class="float f3" src="images/character/icon-garden.webp" alt="" data-depth="12">
-        <img class="float f4" src="images/character/icon-languages.webp" alt="" data-depth="24">
-        <img class="float f5" src="images/character/icon-creative.webp" alt="" data-depth="36">
+    <!-- HOME -->
+    <section class="page" id="home" data-page>
+      <div class="aura" aria-hidden="true"><i class="spark s1">✦</i><i class="spark s2">✦</i><i class="spark s3">✧</i><i class="spark s4">✦</i></div>
+      <p class="eyebrow"><span class="star" aria-hidden="true">✦</span><span id="status"></span></p>
+      <h1 class="hero">
+        <span class="line"><span data-bind="first"></span></span>
+        <span class="line"><em data-bind="last"></em></span>
+      </h1>
+      <div class="hero-foot">
+        <p class="role" data-bind="title"></p>
+        <p class="intro" data-bind="intro"></p>
       </div>
-      <a class="scroll-cue" href="#work">See my work <span aria-hidden="true">↓</span></a>
+      <ol class="index">
+        <li><a href="#projects"><span class="n">N° 01</span><span class="t">Projects</span><span class="d">Selected work</span><span class="arrow">→</span></a></li>
+        <li><a href="#cv"><span class="n">N° 02</span><span class="t">CV</span><span class="d">Experience &amp; education</span><span class="arrow">→</span></a></li>
+        <li><a href="#contact"><span class="n">N° 03</span><span class="t">Contact</span><span class="d">Let’s talk</span><span class="arrow">→</span></a></li>
+      </ol>
     </section>
 
-    <div class="ribbon" aria-hidden="true"><div class="ribbon-track" data-ribbon="skills"></div></div>
-
-    <!-- WORK -->
-    <section class="sec" id="work" aria-labelledby="work-h">
+    <!-- PROJECTS -->
+    <section class="page" id="projects" data-page hidden>
       <div class="head">
-        <h2 id="work-h">My work</h2>
-        <img class="peek" src="images/character/threeq.webp" alt="" width="92" height="290" loading="lazy">
+        <h2>Selected <em>projects</em></h2>
+        <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
       </div>
       <ul class="grid" id="grid"></ul>
     </section>
 
-    <!-- ABOUT -->
-    <section class="sec tint" id="about" aria-labelledby="about-h">
-      <div class="head"><h2 id="about-h">A little about me</h2></div>
-      <div class="about">
-        <figure class="turn" id="turn">
-          <div class="turn-stage" id="turnStage" tabindex="0" role="img" aria-roledescription="turnable picture" aria-label="Nagham's character, front view. Drag, or use the left and right arrow keys, to turn her around.">
-            <img src="images/character/front.webp" alt="" data-view="Front" class="on" width="103" height="292" loading="lazy">
-            <img src="images/character/threeq.webp" alt="" data-view="Three quarter" width="92" height="290" loading="lazy">
-            <img src="images/character/side.webp" alt="" data-view="Side" width="87" height="290" loading="lazy">
-            <img src="images/character/back.webp" alt="" data-view="Back" width="105" height="291" loading="lazy">
-          </div>
-          <figcaption>
-            <button type="button" class="turn-btn" data-step="-1" aria-label="Turn left">←</button>
-            <span id="turnLabel">Front</span>
-            <button type="button" class="turn-btn" data-step="1" aria-label="Turn right">→</button>
-          </figcaption>
-        </figure>
-        <div class="about-text">
-          <p class="lead" data-bind="bio"></p>
-          <p class="muted" data-bind="intro"></p>
-          <dl class="quick" id="quick"></dl>
-        </div>
-      </div>
-      <h3 class="sub">Away from the screen</h3>
-      <ul class="likes" id="likes"></ul>
-    </section>
-
-    <!-- EXPERIENCE / CV -->
-    <section class="sec" id="experience" aria-labelledby="exp-h">
+    <!-- CV -->
+    <section class="page" id="cv" data-page hidden>
       <div class="head">
-        <h2 id="exp-h">My experience</h2>
+        <h2>Curriculum <em>vitae</em></h2>
         <div class="head-actions">
           <a class="btn" href="files/Nagham-Alhamad-CV.pdf" download>Download resume</a>
           <button class="btn ghost" id="print" type="button">Print</button>
@@ -94,31 +66,25 @@
       </div>
       <div class="cv">
         <div class="cv-main">
-          <ul class="timeline" id="experienceList"></ul>
+          <h3>Experience</h3>
+          <ul class="timeline" id="experience"></ul>
           <h3>Education</h3>
           <ul class="timeline" id="education"></ul>
         </div>
         <aside class="cv-side">
-          <h3>What I do</h3><ul class="chips" id="skills"></ul>
-          <h3>Tools I use</h3><ul class="chips soft" id="tools"></ul>
+          <h3>Skills</h3><ul class="chips" id="skills"></ul>
+          <h3>Tools</h3><ul class="chips soft" id="tools"></ul>
           <h3>Professional skills</h3><ul class="plain" id="softSkills"></ul>
           <h3>Courses &amp; certificates</h3><ul class="plain" id="courses"></ul>
         </aside>
       </div>
     </section>
 
-    <div class="ribbon olive" aria-hidden="true"><div class="ribbon-track rev" data-ribbon="hello"></div></div>
-
     <!-- CONTACT -->
-    <section class="sec" id="contact" aria-labelledby="talk-h">
-      <div class="head"><h2 id="talk-h">Let’s talk</h2></div>
+    <section class="page" id="contact" data-page hidden>
+      <div class="head"><h2>Say <em>hello</em></h2></div>
       <div class="contact">
         <div>
-          <div class="face" id="face" aria-hidden="true">
-            <img src="images/character/face-thoughtful.webp" alt="" data-mood="thoughtful" class="on" width="232" height="164" loading="lazy">
-            <img src="images/character/face-curious.webp" alt="" data-mood="curious" width="232" height="165" loading="lazy">
-            <img src="images/character/face-delighted.webp" alt="" data-mood="delighted" width="232" height="167" loading="lazy">
-          </div>
           <p class="lead">Have a product to design, a role to fill, or a question? I’d love to hear from you.</p>
           <button class="email" id="copy" type="button"><span data-bind="email"></span><span class="copy-hint" id="copyHint">Copy</span></button>
           <ul class="socials" id="socials"></ul>
@@ -134,19 +100,9 @@
     </section>
   </main>
 
-  <div class="scene" aria-hidden="true">
-    <svg class="hills" viewBox="0 0 1440 260" preserveAspectRatio="none">
-      <path d="M0 150 C 180 70 340 80 520 140 S 860 210 1040 130 S 1320 60 1440 110 V260 H0Z" fill="#a7ae86"/>
-      <path d="M0 200 C 220 140 420 150 640 196 S 1020 240 1240 180 S 1400 160 1440 170 V260 H0Z" fill="#6b7a4e"/>
-    </svg>
-    <img class="scene-plant p1" src="images/character/icon-garden.webp" alt="" loading="lazy">
-    <img class="scene-me" src="images/character/front.webp" alt="" loading="lazy">
-    <img class="scene-plant p2" src="images/character/icon-coffee.webp" alt="" loading="lazy">
-    <i class="fly b1"></i><i class="fly b2"></i><i class="fly b3"></i>
-  </div>
-
   <footer class="foot">
     <span>© <span id="year"></span> <span data-bind="name"></span></span>
+    <span data-bind="location"></span>
   </footer>
 
   <dialog id="modal" aria-labelledby="mTitle">
@@ -162,7 +118,7 @@
 
   <script src="js/data.js"></script>
   <script src="js/vendor/motion.min.js"></script>
-  <script src="js/main.js"></script>
   <script src="js/motion.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
